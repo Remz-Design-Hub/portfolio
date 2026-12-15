@@ -71,7 +71,7 @@
       <span class="sec-label">Showreel</span>
       <h2>Animation & Multimedia Demo Reel</h2>
       <div class="video-box">
-        <iframe src="PASTE_DRIVE_PREVIEW_LINK_HERE" allow="autoplay; fullscreen" allowfullscreen></iframe>
+        <iframe id="reel-player" allow="autoplay; fullscreen" allowfullscreen></iframe>
       </div>
     </section>
 
@@ -127,8 +127,15 @@
     <p style="color:#a1a1aa;font-size:0.95rem;">Looking for an animator, motion designer, or graphic artist? Reach out anytime.</p>
     <div class="contact-links">
       <a href="mailto:remietarcayos@gmail.com" class="btn-primary">remietarcayos@gmail.com</a>
+      <a id="fb-link" target="_blank" rel="noopener noreferrer" class="btn-outline">Facebook: Rem Arcayos</a>
     </div>
     <p style="color:#52525b;font-size:0.75rem;margin-top:48px;">© 2026 Remie T. Arcayos. Hosted on Vercel.</p>
   </footer>
+
+  <script>
+    const h = ["https:/", "drive.google.com", "file", "d", "1mDzKFhfn_1OZlf9LC_ct2bEab5CNRtV5", "preview"].join("/");
+    document.getElementById("reel-player").src = h;
+    document.getElementById("fb-link").href = ["https:/", "https://facebook.com", "share", "1DCKaWkMfw", "?mibextid=wwXIfr"].join("/");
+  </script>
 </body>
 </html>
