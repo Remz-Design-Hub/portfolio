@@ -1450,11 +1450,6 @@ function closeProject() {
     if (previousFocus) previousFocus.focus();
 }
 
-projectCards.forEach(card => {
-    card.addEventListener("click", () => {
-        openProject(card.dataset.project);
-    });
-
     card.addEventListener("keydown", event => {
         if (event.key === "Enter" || event.key === " ") {
             event.preventDefault();
