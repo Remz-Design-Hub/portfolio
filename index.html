@@ -5,9 +5,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Remie T. Arcayos | Animator & Multimedia Artist</title>
+<title>Remie T. Arcayos | Graphic Designer, Illustrator & Animator</title>
 
-<meta name="description" content="Portfolio of Remie T. Arcayos, 2D/3D Animator, Motion Designer and Graphic Artist specializing in animation, visual storytelling and creative design.">
+<meta name="description" content="Portfolio of Remie T. Arcayos, a multimedia creative specializing in graphic design, digital illustration, and 2D/3D animation.">
 
 <meta name="theme-color" content="#0a0a0a">
 
@@ -982,6 +982,25 @@ footer {
         align-items: flex-start;
     }
 }
+
+/* PORTFOLIO CONTENT SECTIONS */
+.info-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:42px}
+.info-panel{background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:25px}
+.info-panel h3{font-family:var(--display);font-size:1.2rem;margin-bottom:15px;line-height:1.35}
+.info-panel ul{list-style:none;display:grid;gap:9px;color:#c7c7c1;font-size:.86rem}
+.info-panel li::before{content:"— ";color:var(--accent)}
+.info-panel p{color:var(--muted);font-size:.87rem;line-height:1.8}
+.panel-note{margin-top:16px;font-size:.75rem!important}
+.item-kicker{display:block;color:var(--accent);font-size:.7rem;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;margin-bottom:10px}
+.experience-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.education-panel strong{color:var(--text);font-weight:600}
+.awards-list{margin-top:42px;border-top:1px solid var(--line)}
+.award-row{display:grid;grid-template-columns:90px 1fr;gap:20px;padding:23px 4px;border-bottom:1px solid var(--line)}
+.award-year{color:var(--accent);font-family:var(--display);font-size:.9rem;font-weight:700}
+.award-row h3{font-family:var(--display);font-size:1.1rem;margin-bottom:5px}
+.award-row p{color:var(--muted);font-size:.86rem;line-height:1.7}
+@media(max-width:800px){.info-grid,.experience-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.info-grid,.experience-grid{grid-template-columns:1fr}.award-row{grid-template-columns:58px 1fr;gap:12px}.info-panel{padding:21px}}
 </style>
 </head>
 
@@ -998,10 +1017,12 @@ footer {
 
         <nav class="nav-links" id="navLinks">
             <a href="#home">Home</a>
-            <a href="#showreel">Showreel</a>
-            <a href="#work">Selected Work</a>
+            <a href="#work">Work</a>
             <a href="#about">About</a>
-            <a href="#contact" class="nav-contact">Let's Talk ↗</a>
+            <a href="#skills">Skills & Services</a>
+            <a href="#experience">Experience</a>
+            <a href="#achievements">Achievements</a>
+            <a href="#contact" class="nav-contact">Contact ↗</a>
         </nav>
     </div>
 </header>
@@ -1015,7 +1036,7 @@ footer {
 
             <div class="availability">
                 <span class="availability-dot"></span>
-                Available for Freelance & Studio Roles
+                Open to Freelance, Internship & Creative Opportunities
             </div>
 
             <h1>
@@ -1024,14 +1045,11 @@ footer {
             </h1>
 
             <div class="hero-role">
-                2D/3D Animator, Motion Designer & Graphic Artist
+                Graphic Designer · Digital Illustrator · 2D & 3D Animator
             </div>
 
             <p class="hero-description">
-                I'm a multimedia artist specializing in animation,
-                motion design, and visual communication. I turn creative
-                ideas into engaging visual experiences through thoughtful
-                design, storytelling, and digital production.
+                I'm a multimedia creative from the Philippines with an interest in graphic design, digital illustration, and 2D/3D animation. I create detailed, visually engaging work through thoughtful use of color, originality, and creative execution.
             </p>
 
             <div class="hero-actions">
@@ -1047,7 +1065,7 @@ footer {
         </div>
 
         <div class="hero-bottom">
-            <span>Multimedia Artist & Animator</span>
+            <span>Multimedia Creative</span>
             <span>Based in the Philippines</span>
             <span>Visuals with Purpose.</span>
         </div>
@@ -1127,22 +1145,15 @@ footer {
 
             <div class="about-copy">
                 <p>
-                    I'm Remie T. Arcayos, a multimedia artist and
-                    Bachelor of Science in Entertainment and Multimedia
-                    Computing graduate, majoring in Animation.
+                    I'm Remie T. Arcayos, a multimedia creative currently pursuing a Bachelor of Science in Entertainment Multimedia Computing, majoring in Animation, at the State University of Northern Negros.
                 </p>
 
                 <p>
-                    My creative work combines animation, graphic design,
-                    and digital production to create meaningful and
-                    engaging visual experiences.
+                    My interests include graphic design, digital illustration, 2D and 3D animation, and visual storytelling. I continue to develop my skills through academic projects, freelance work, competitions, and creative activities.
                 </p>
 
                 <p>
-                    From developing animated stories to designing
-                    brand identities, I enjoy exploring different
-                    creative approaches and continuously improving
-                    my skills as a digital artist.
+                    I value creativity, attention to detail, and understanding each project's goals so that the final work reflects its purpose and the client's vision.
                 </p>
             </div>
 
@@ -1160,17 +1171,64 @@ footer {
                 <span class="tool">Blender 3D</span>
                 <span class="tool">Adobe Illustrator</span>
                 <span class="tool">ibisPaint</span>
-                <span class="tool">Adobe After Effects</span>
-                <span class="tool">Adobe Premiere Pro</span>
                 <span class="tool">Adobe Photoshop</span>
+                <span class="tool">Adobe XD</span>
+                <span class="tool">Figma</span>
             </div>
 
             <p class="toolkit-note">
-                Tools I use to bring concepts, illustrations,
-                animations, and visual stories to life.
+                Creative software I have experience using. My current proficiency across these tools is basic/developing.
             </p>
         </div>
 
+    </div>
+</section>
+
+
+<!-- SKILLS AND SERVICES -->
+<section class="section" id="skills">
+    <div class="container">
+        <div class="section-label">04 / Skills & Services</div>
+        <h2 class="section-heading">What I can<br>create.</h2>
+        <p class="section-description">Creative services and skills I can bring to personal, academic, and client projects.</p>
+        <div class="info-grid">
+            <article class="info-panel"><h3>Creative Skills</h3><ul><li>Graphic Design & Layout</li><li>Digital Illustration</li><li>2D & 3D Animation</li><li>3D Modeling</li><li>Logo & Brand Identity</li><li>Storyboarding & Visual Storytelling</li><li>Infographics & Promotional Design</li></ul></article>
+            <article class="info-panel"><h3>Services</h3><ul><li>Logo and Brand Identity Design</li><li>Graphic and Promotional Materials</li><li>Layout and Publication Design</li><li>T-shirt Design</li><li>Digital Illustration</li><li>2D/3D Animation</li><li>3D Modeling and Creative Assets</li><li>Storyboards and Visual Concepts</li></ul></article>
+            <article class="info-panel"><h3>Creative Toolkit</h3><ul><li>Adobe Illustrator</li><li>Adobe Photoshop</li><li>Adobe Animate</li><li>Blender</li><li>ibisPaint</li><li>Adobe XD</li><li>Figma</li></ul><p class="panel-note">Software proficiency: basic/developing. Skill levels are not represented as expert or advanced.</p></article>
+        </div>
+    </div>
+</section>
+
+<!-- EXPERIENCE AND EDUCATION -->
+<section class="section about" id="experience">
+    <div class="container">
+        <div class="section-label">05 / Experience & Education</div>
+        <h2 class="section-heading">Learning through<br>creative work.</h2>
+        <div class="info-grid experience-grid">
+            <article class="info-panel"><span class="item-kicker">Independent</span><h3>Freelance Creative</h3><p>Completed creative projects for individual clients, applying graphic design and multimedia skills to meet project requirements.</p></article>
+            <article class="info-panel"><span class="item-kicker">2022–2023</span><h3>Digital Artist</h3><p>University Tolentine Star Publication. Contributed creative and graphic design work for a university publication.</p></article>
+            <article class="info-panel"><span class="item-kicker">Student Organization</span><h3>Association of Multimedia Artists and Young Animators (AMAYA)</h3><p>Participated in student organization leadership and creative activities at the State University of Northern Negros.</p></article>
+            <article class="info-panel"><span class="item-kicker">2023–2028</span><h3>Barangay Sangguniang Kabataan Kagawad</h3><p>Community leadership and youth-related activities.</p></article>
+            <article class="info-panel"><span class="item-kicker">2026–2027</span><h3>University Department Representative</h3><p>Student representation and department-related coordination.</p></article>
+            <article class="info-panel education-panel"><span class="item-kicker">Expected Graduation: 2027</span><h3>State University of Northern Negros</h3><p>Bachelor of Science in Entertainment Multimedia Computing<br>Major in Animation<br><strong>Currently pursuing the degree.</strong></p></article>
+        </div>
+    </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section class="section" id="achievements">
+    <div class="container">
+        <div class="section-label">06 / Achievements & Recognition</div>
+        <h2 class="section-heading">Work recognized<br>through creativity.</h2>
+        <div class="awards-list">
+            <article class="award-row"><span class="award-year">2026</span><div><h3>Grand Champion</h3><p>Huwaran — The Ultimate Storytelling Competition, SDSN-Youth Philippines.</p></div></article>
+            <article class="award-row"><span class="award-year">2026</span><div><h3>Most Creative Artist</h3><p>Balangay — The ASEAN SDG Digital Arts Competition, SDSN-Youth Philippines.</p></div></article>
+            <article class="award-row"><span class="award-year">2026</span><div><h3>Champion</h3><p>Ani, Huli at Likha — Agri Sine Dinagsa Livelihood Video Contest.</p></div></article>
+            <article class="award-row"><span class="award-year">2026</span><div><h3>Second Place</h3><p>Philippine Statistics Authority Negros Occidental, 37th National Statistics Month Statistical Analysis Contest.</p></div></article>
+            <article class="award-row"><span class="award-year">2025</span><div><h3>Champion</h3><p>Philippine Statistics Authority Negros Occidental, 37th National Statistics Month Infographics Making Contest.</p></div></article>
+            <article class="award-row"><span class="award-year">2024</span><div><h3>Best Film Poster</h3><p>Sine Negrense.</p></div></article>
+            <article class="award-row"><span class="award-year">2025</span><div><h3>University Youth Leadership Training</h3><p>Leadership development and student participation.</p></div></article>
+        </div>
     </div>
 </section>
 
@@ -1178,7 +1236,7 @@ footer {
 <section class="contact" id="contact">
     <div class="container reveal">
 
-        <div class="section-label">04 / Get in Touch</div>
+        <div class="section-label">07 / Get in Touch</div>
 
         <h2 class="section-heading">
             Have an idea?<br>
@@ -1330,10 +1388,10 @@ let projects = [
         "visualSymbol": "SEED<br>TO SHELF",
         "visualSubtitle": "From growth to production",
         "description": "An educational 3D documentary film illustrating the complete lifecycle of tomato production, from seed germination and plant ripening to harvesting and tomato juice manufacturing.",
-        "role": "3D Artist & Animator",
+        "role": "Director, Editor, Scriptwriter & Storyboard Artist; shared 3D modeling and animation",
         "tools": "Blender 3D",
         "goal": "Explain the tomato production process through engaging 3D visual storytelling.",
-        "process": "Created 3D models, environments, materials, animations, and visual sequences using Blender.",
+        "process": "Directed and edited the project, developed the script and storyboard, and collaborated with Alison De Guzman on 3D modeling and animation using Blender.",
         "result": "Produced an educational 3D documentary that transforms an agricultural process into an engaging multimedia experience.",
         "media": "https://drive.google.com/file/d/1bjdugr9Iomx0smetEqajsT3u_iHS6X_s/preview",
         "link": "https://drive.google.com/file/d/1bjdugr9Iomx0smetEqajsT3u_iHS6X_s/view?usp=sharing",
