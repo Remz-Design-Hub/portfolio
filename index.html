@@ -1111,122 +1111,7 @@ footer {
             </div>
         </div>
 
-        <div class="projects-grid">
-
-            <!-- PROJECT 01 -->
-            <article class="project-card reveal"
-                     data-category="animation"
-                     data-project="through"
-                     tabindex="0"
-                     role="button"
-                     aria-label="View Through project details">
-
-                <div class="project-visual visual-through">
-                    <span class="project-number">PROJECT 01</span>
-                    <span class="visual-symbol">THROUGH</span>
-                    <span class="visual-subtitle">A story of perseverance</span>
-                    <span class="project-open">↗</span>
-                </div>
-
-                <div class="project-info">
-                    <div class="project-meta">
-                        <span class="project-category">2D Animation</span>
-                        <span class="project-year">Animated Short</span>
-                    </div>
-                    <h3>Through</h3>
-                    <p>
-                        An animated story about resilience, determination,
-                        and overcoming life's obstacles.
-                    </p>
-                </div>
-            </article>
-
-            <!-- PROJECT 02 -->
-            <article class="project-card reveal"
-                     data-category="animation"
-                     data-project="seed"
-                     tabindex="0"
-                     role="button"
-                     aria-label="View Seed to Shelf project details">
-
-                <div class="project-visual visual-seed">
-                    <span class="project-number">PROJECT 02</span>
-                    <span class="visual-symbol">SEED<br>TO SHELF</span>
-                    <span class="visual-subtitle">From growth to production</span>
-                    <span class="project-open">↗</span>
-                </div>
-
-                <div class="project-info">
-                    <div class="project-meta">
-                        <span class="project-category">3D Animation</span>
-                        <span class="project-year">Documentary</span>
-                    </div>
-                    <h3>Seed to Shelf</h3>
-                    <p>
-                        An educational 3D documentary exploring the
-                        complete journey of tomato production.
-                    </p>
-                </div>
-            </article>
-
-            <!-- PROJECT 03 -->
-            <article class="project-card reveal"
-                     data-category="graphic"
-                     data-project="juan"
-                     tabindex="0"
-                     role="button"
-                     aria-label="View Only Juan brand identity details">
-
-                <div class="project-visual visual-juan">
-                    <span class="project-number">PROJECT 03</span>
-                    <span class="visual-symbol">JUAN.</span>
-                    <span class="visual-subtitle">Brand identity & visual design</span>
-                    <span class="project-open">↗</span>
-                </div>
-
-                <div class="project-info">
-                    <div class="project-meta">
-                        <span class="project-category">Graphic Design</span>
-                        <span class="project-year">Brand Identity</span>
-                    </div>
-                    <h3>Only Juan — Logo Design</h3>
-                    <p>
-                        A visual identity for a freelance platform
-                        dedicated to Filipino artists and creatives.
-                    </p>
-                </div>
-            </article>
-
-            <!-- PROJECT 04 -->
-            <article class="project-card reveal"
-                     data-category="graphic"
-                     data-project="ocean"
-                     tabindex="0"
-                     role="button"
-                     aria-label="View Ang Karagatan ay Alagaan project details">
-
-                <div class="project-visual visual-ocean">
-                    <span class="project-number">PROJECT 04</span>
-                    <span class="visual-symbol">OCEAN.</span>
-                    <span class="visual-subtitle">Art for marine conservation</span>
-                    <span class="project-open">↗</span>
-                </div>
-
-                <div class="project-info">
-                    <div class="project-meta">
-                        <span class="project-category">Graphic Design</span>
-                        <span class="project-year">2026</span>
-                    </div>
-                    <h3>Ang Karagatan ay Alagaan</h3>
-                    <p>
-                        An environmental artwork promoting marine
-                        conservation and awareness.
-                    </p>
-                    <span class="award-tag">★ GRAND CHAMPION — HUWARAN 2026</span>
-                </div>
-            </article>
-
-        </div>
+        <div class="projects-grid" id="projectsGrid" aria-live="polite"></div>
     </div>
 </section>
 
@@ -1311,7 +1196,7 @@ footer {
                 Let's Talk <span>↗</span>
             </a>
 
-            <a href="https://facebook.com"
+            <a href="https://www.facebook.com/share/1G5s9zkw7t/?mibextid=wwXIfr"
                target="_blank"
                rel="noopener noreferrer"
                class="btn btn-outline">
@@ -1407,89 +1292,94 @@ footer {
 </div>
 
 <script>
-/* PROJECT DATA */
+/* PROJECT DATA — loaded from projects.json in this repository */
+let projects = [];
+const projectsGrid = document.getElementById("projectsGrid");
 
-const projects = {
-    through: {
-        title: "Through",
-        category: "2D Animation",
-        description: "A 2D animated short following a young boy who refuses to give up until he overcomes his obstacles. The story reflects how real-world challenges can be solved through perseverance and determination.",
-        role: "Animator & Illustrator",
-        tools: "Adobe Animate, ibisPaint",
-        goal: "Communicate the importance of perseverance through a relatable animated story.",
-        process: "Developed the illustrations, characters, and animation using Adobe Animate and ibisPaint.",
-        result: "Produced a 2D animated short that communicates resilience through visual storytelling.",
-        media: "https://drive.google.com/file/d/1mDzKFhfn_1OZlf9LC_ct2bEab5CNRtV5/preview",
-        link: "https://drive.google.com/file/d/1mDzKFhfn_1OZlf9LC_ct2bEab5CNRtV5/view?usp=drive_link"
-    },
+function escapeHTML(value = "") {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+    })[char]);
+}
 
-    seed: {
-        title: "Seed to Shelf",
-        category: "3D Animation",
-        description: "An educational 3D documentary film illustrating the complete lifecycle of tomato production, from seed germination and plant ripening to harvesting and tomato juice manufacturing.",
-        role: "3D Artist & Animator",
-        tools: "Blender 3D",
-        goal: "Explain the tomato production process through engaging 3D visual storytelling.",
-        process: "Created 3D models, environments, materials, animations, and visual sequences using Blender.",
-        result: "Produced an educational 3D documentary that transforms an agricultural process into an engaging multimedia experience.",
-        media: "https://drive.google.com/file/d/1bjdugr9Iomx0smetEqajsT3u_iHS6X_s/preview",
-        link: "https://drive.google.com/file/d/1bjdugr9Iomx0smetEqajsT3u_iHS6X_s/view?usp=sharing"
-    },
+function renderProjects() {
+    projectsGrid.innerHTML = projects.map((project, index) => `
+        <article class="project-card reveal"
+                 data-category="${escapeHTML(project.filter || "graphic")}"
+                 data-project="${escapeHTML(project.id)}"
+                 tabindex="0" role="button"
+                 aria-label="View ${escapeHTML(project.title)} project details">
+            <div class="project-visual ${escapeHTML(project.visualClass || "")}">
+                <span class="project-number">PROJECT ${String(index + 1).padStart(2,"0")}</span>
+                <span class="visual-symbol">${escapeHTML(project.visualSymbol || project.title).replace(/&lt;br\s*\/?&gt;/gi,"<br>")}</span>
+                <span class="visual-subtitle">${escapeHTML(project.visualSubtitle || "")}</span>
+                <span class="project-open">↗</span>
+            </div>
+            <div class="project-info">
+                <div class="project-meta">
+                    <span class="project-category">${escapeHTML(project.category)}</span>
+                    <span class="project-year">${escapeHTML(project.cardLabel || project.year || "")}</span>
+                </div>
+                <h3>${escapeHTML(project.cardTitle || project.title)}</h3>
+                <p>${escapeHTML(project.cardDescription || project.description)}</p>
+                ${project.award ? `<span class="award-tag">${escapeHTML(project.award)}</span>` : ""}
+            </div>
+        </article>
+    `).join("");
 
-    juan: {
-        title: "Only Juan — Logo Design",
-        category: "Graphic Design",
-        description: "Official brand identity for Only Juan, a web-based freelance platform built exclusively for Filipino artists and creatives. The presentation contains 23 images showcasing the visual identity.",
-        role: "Brand Identity Designer",
-        tools: "Adobe Illustrator",
-        goal: "Establish a recognizable and meaningful visual identity for a platform supporting Filipino freelancers and creatives.",
-        process: "Developed the logo concept, visual direction, typography, and brand presentation.",
-        result: "Created a cohesive brand identity representing Filipino creativity and digital freelancing.",
-        media: "https://drive.google.com/embeddedfolderview?id=12BYszbCnmyIJ2ovZTrsC-TJGqvu2ga72#grid",
-        link: "https://drive.google.com/drive/folders/12BYszbCnmyIJ2ovZTrsC-TJGqvu2ga72?usp=sharing",
-        folder: true
-    },
+    document.querySelectorAll(".project-card").forEach(card => {
+        card.addEventListener("click", () => openProject(card.dataset.project));
+        card.addEventListener("keydown", event => {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                openProject(card.dataset.project);
+            }
+        });
+    });
 
-    ocean: {
-        title: "Ang Karagatan ay Alagaan",
-        category: "Graphic Design",
-        description: "An award-winning artwork advocating marine conservation and environmental awareness. Recognized as the Grand Champion of the Huwaran 2026 Art Competition, organized under the UN Sustainable Development Solutions Network – Youth Philippines.",
-        role: "Digital Artist",
-        tools: "Adobe Illustrator",
-        goal: "Communicate the importance of protecting marine ecosystems through visual art.",
-        process: "Developed an environmental artwork using digital illustration and graphic design techniques in Adobe Illustrator.",
-        result: "Earned the Grand Champion recognition at Huwaran 2026.",
-        award: "★ GRAND CHAMPION — HUWARAN 2026",
-        media: "https://drive.google.com/file/d/1W3XbJpMypeC9ebU8QS5C4D0kk3z4Bwde/preview",
-        link: "https://drive.google.com/file/d/1W3XbJpMypeC9ebU8QS5C4D0kk3z4Bwde/view?usp=sharing"
+    if (typeof observer !== "undefined") {
+        document.querySelectorAll(".project-card.reveal").forEach(el => observer.observe(el));
     }
-};
+    applyCurrentFilter();
+}
 
+async function loadProjects() {
+    try {
+        const response = await fetch("./projects.json", { cache: "no-store" });
+        if (!response.ok) throw new Error("Could not load project data.");
+        const data = await response.json();
+        if (!Array.isArray(data)) throw new Error("Project data format is invalid.");
+        projects = data;
+        renderProjects();
+    } catch (error) {
+        projectsGrid.innerHTML = '<p class="section-description">Projects could not be loaded. Please refresh the page later.</p>';
+        console.error(error);
+    }
+}
 
 /* CATEGORY FILTERS */
-
 const filterButtons = document.querySelectorAll(".filter-btn");
-const projectCards = document.querySelectorAll(".project-card");
+let currentFilter = "all";
+
+function applyCurrentFilter() {
+    document.querySelectorAll(".project-card").forEach(card => {
+        card.hidden = currentFilter !== "all" && card.dataset.category !== currentFilter;
+    });
+}
 
 filterButtons.forEach(button => {
     button.addEventListener("click", () => {
-        const filter = button.dataset.filter;
-
+        currentFilter = button.dataset.filter;
         filterButtons.forEach(btn => {
             const active = btn === button;
             btn.classList.toggle("active", active);
             btn.setAttribute("aria-pressed", String(active));
         });
-
-        projectCards.forEach(card => {
-            const show = filter === "all" ||
-                         card.dataset.category === filter;
-
-            card.hidden = !show;
-        });
+        applyCurrentFilter();
     });
 });
 
+loadProjects();
 
 /* PROJECT MODALS */
 
@@ -1501,7 +1391,7 @@ const modalLink = document.getElementById("modalLink");
 let previousFocus = null;
 
 function openProject(projectKey) {
-    const project = projects[projectKey];
+    const project = projects.find(item => item.id === projectKey);
 
     if (!project) return;
 
