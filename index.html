@@ -440,6 +440,27 @@ img, iframe {
         linear-gradient(135deg, #33261b, #a56837 55%, #17120e);
 }
 
+ .visual-web {
+    background:
+        radial-gradient(circle at 75% 20%, rgba(197,244,103,.3), transparent 30%),
+        linear-gradient(135deg, #17291b, #101010 60%, #344c29);
+}
+
+.project-modal-placeholder {
+    width: 100%;
+    height: 100%;
+    min-height: 220px;
+    display: grid;
+    place-items: center;
+    padding: 30px;
+    color: var(--accent);
+    font-family: var(--display);
+    font-size: clamp(2rem, 6vw, 4rem);
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: -2px;
+}
+
 .visual-ocean {
     background:
         radial-gradient(ellipse at 70% 100%, #22a7b1, transparent 55%),
@@ -1465,21 +1486,21 @@ let projects = [
         "filter": "graphic",
         "cardTitle": "Ang Karagatan ay Alagaan",
         "cardDescription": "An environmental artwork promoting marine conservation and awareness.",
-        "cardLabel": "2026",
-        "year": "2026",
+        "cardLabel": "Environmental Artwork",
+        "year": "Environmental Artwork",
         "visualClass": "visual-ocean",
         "visualSymbol": "OCEAN.",
         "visualSubtitle": "Art for marine conservation",
-        "description": "An award-winning artwork advocating marine conservation and environmental awareness. Recognized as the Grand Champion of the Huwaran 2026 Art Competition, organized under the UN Sustainable Development Solutions Network – Youth Philippines.",
+        "description": "A graphic artwork focused on marine conservation and environmental awareness. The original project presentation is available through the linked project file.",
         "role": "Digital Artist",
         "tools": "Adobe Illustrator",
         "goal": "Communicate the importance of protecting marine ecosystems through visual art.",
         "process": "Developed an environmental artwork using digital illustration and graphic design techniques in Adobe Illustrator.",
-        "result": "Earned the Grand Champion recognition at Huwaran 2026.",
+        "result": "Completed an environmental artwork communicating a marine-conservation message through visual design.",
         "media": "https://drive.google.com/file/d/1W3XbJpMypeC9ebU8QS5C4D0kk3z4Bwde/preview",
         "link": "https://drive.google.com/file/d/1W3XbJpMypeC9ebU8QS5C4D0kk3z4Bwde/view?usp=sharing",
         "featured": true,
-        "award": "★ GRAND CHAMPION — HUWARAN 2026"
+        "award": ""
     }
 ];
 const projectsGrid = document.getElementById("projectsGrid");
