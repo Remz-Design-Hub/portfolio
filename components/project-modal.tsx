@@ -15,6 +15,16 @@ export function ProjectModal({ project, onClose }: { project: Project | null; on
     if (!project && dialog.open) dialog.close()
   }, [project])
 
+  useEffect(() => {
+    if (!project) return
+    const root = document.documentElement
+    const previous = root.style.overflow
+    root.style.overflow = 'hidden'
+    return () => {
+      root.style.overflow = previous
+    }
+  }, [project])
+
   return (
     <dialog
       ref={dialogRef}
