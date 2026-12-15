@@ -75,7 +75,6 @@
         <span class="text-xs font-semibold uppercase tracking-widest text-indigo-400">Selected Works</span>
         <h2 class="text-2xl md:text-3xl font-bold text-white mt-1">Featured Projects</h2>
       </div>
-      <!-- Category Filter Buttons -->
       <div class="flex flex-wrap gap-2 text-xs font-semibold" id="filter-buttons">
         <button onclick="filterProjects('all', this)" class="filter-btn px-3.5 py-2 rounded-lg bg-indigo-600 text-white transition">All</button>
         <button onclick="filterProjects('animation', this)" class="filter-btn px-3.5 py-2 rounded-lg bg-neutral-900 text-neutral-300 border border-neutral-800 hover:border-neutral-600 transition">2D / 3D Animation</button>
@@ -85,7 +84,7 @@
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="project-grid">
       <!-- Real Project 1: Through -->
-      <article data-category="animation" class="project-card group rounded-2xl bg-neutral-900 border border-neutral-800 overflow-hidden hover:border-indigo-500/50 transition flex flex-col justify-between">
+      <article data-category="animation" class="project-card rounded-2xl bg-neutral-900 border border-neutral-800 overflow-hidden hover:border-indigo-500/50 transition flex flex-col justify-between">
         <div>
           <div class="aspect-video bg-gradient-to-br from-indigo-950 via-neutral-900 to-neutral-950 flex flex-col items-center justify-center p-6 text-center border-b border-neutral-800">
             <span class="px-3 py-1 rounded-full bg-indigo-500/15 text-indigo-300 text-xs font-semibold mb-2">2D Short Animation</span>
@@ -109,8 +108,8 @@
         </div>
       </article>
 
-      <!-- Placeholder Slot 2 (Ready for your next 3D/2D Animation) -->
-      <article data-category="animation" class="project-card group rounded-2xl bg-neutral-900/50 border border-dashed border-neutral-800 overflow-hidden flex flex-col justify-between">
+      <!-- Placeholder Slot 2 -->
+      <article data-category="animation" class="project-card rounded-2xl bg-neutral-900/50 border border-dashed border-neutral-800 overflow-hidden flex flex-col justify-between">
         <div>
           <div class="aspect-video bg-neutral-900/80 flex items-center justify-center text-neutral-500 text-sm p-6 text-center">
             [ Slot 02: Ready for your next 3D or 2D Animation ]
@@ -129,8 +128,8 @@
         </div>
       </article>
 
-      <!-- Placeholder Slot 3 (Ready for Graphic Design / Branding) -->
-      <article data-category="design" class="project-card group rounded-2xl bg-neutral-900/50 border border-dashed border-neutral-800 overflow-hidden flex flex-col justify-between">
+      <!-- Placeholder Slot 3 -->
+      <article data-category="design" class="project-card rounded-2xl bg-neutral-900/50 border border-dashed border-neutral-800 overflow-hidden flex flex-col justify-between">
         <div>
           <div class="aspect-video bg-neutral-900/80 flex items-center justify-center text-neutral-500 text-sm p-6 text-center">
             [ Slot 03: Ready for your Graphic Design / Logo Branding ]
@@ -149,8 +148,8 @@
         </div>
       </article>
 
-      <!-- Placeholder Slot 4 (Ready for 3D Modeling / Game Design) -->
-      <article data-category="design" class="project-card group rounded-2xl bg-neutral-900/50 border border-dashed border-neutral-800 overflow-hidden flex flex-col justify-between">
+      <!-- Placeholder Slot 4 -->
+      <article data-category="design" class="project-card rounded-2xl bg-neutral-900/50 border border-dashed border-neutral-800 overflow-hidden flex flex-col justify-between">
         <div>
           <div class="aspect-video bg-neutral-900/80 flex items-center justify-center text-neutral-500 text-sm p-6 text-center">
             [ Slot 04: Ready for your 3D Modeling / Concept Art ]
@@ -158,3 +157,4 @@
           <div class="p-6">
             <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">3D &amp; Visual Art</span>
             <h3 class="text-xl font-bold text-neutral-300 mt-1 mb-2">Project Title 04</h3>
+            <p class="text-neutral-500 text-sm leading-relaxed mb-4">
