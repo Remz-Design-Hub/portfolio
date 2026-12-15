@@ -1450,13 +1450,7 @@ function closeProject() {
     if (previousFocus) previousFocus.focus();
 }
 
-    card.addEventListener("keydown", event => {
-        if (event.key === "Enter" || event.key === " ") {
-            event.preventDefault();
-            openProject(card.dataset.project);
-        }
-    });
-});
+/* The project cards already receive click and keyboard handlers in renderProjects(). */
 
 modalClose.addEventListener("click", closeProject);
 
