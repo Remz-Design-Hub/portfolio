@@ -1138,6 +1138,8 @@ footer {
                         aria-pressed="false">2D/3D Animation</button>
                 <button class="filter-btn" data-filter="graphic"
                         aria-pressed="false">Graphic Design</button>
+                <button class="filter-btn" data-filter="web"
+                        aria-pressed="false">Web & Interactive</button>
             </div>
         </div>
 
@@ -1410,27 +1412,50 @@ let projects = [
     {
         "id": "juan",
         "image": "assets/projects/Juan.jpg",
-        "title": "Only Juan — Logo Design",
+        "title": "Papel ni Juan — Brand Identity",
         "category": "Graphic Design",
         "filter": "graphic",
-        "cardTitle": "Only Juan — Logo Design",
-        "cardDescription": "A visual identity for a freelance platform dedicated to Filipino artists and creatives.",
+        "cardTitle": "Papel ni Juan — Brand Identity",
+        "cardDescription": "A visual identity presentation with a paper-recycling theme.",
         "cardLabel": "Brand Identity",
         "year": "Brand Identity",
         "visualClass": "visual-juan",
         "visualSymbol": "JUAN.",
         "visualSubtitle": "Brand identity & visual design",
-        "description": "Official brand identity for Only Juan, a web-based freelance platform built exclusively for Filipino artists and creatives. The presentation contains 23 images showcasing the visual identity.",
+        "description": "A brand identity presentation titled Papel ni Juan, with a smart-recycling theme shown in the original artwork.",
         "role": "Brand Identity Designer",
         "tools": "Adobe Illustrator",
-        "goal": "Establish a recognizable and meaningful visual identity for a platform supporting Filipino freelancers and creatives.",
-        "process": "Developed the logo concept, visual direction, typography, and brand presentation.",
-        "result": "Created a cohesive brand identity representing Filipino creativity and digital freelancing.",
+        "goal": "Create a recognizable visual identity for the Papel ni Juan concept.",
+        "process": "Explored the logo and visual direction and assembled the identity presentation.",
+        "result": "Produced a visual identity presentation centered on the Papel ni Juan concept.",
         "media": "https://drive.google.com/embeddedfolderview?id=12BYszbCnmyIJ2ovZTrsC-TJGqvu2ga72#grid",
         "link": "https://drive.google.com/drive/folders/12BYszbCnmyIJ2ovZTrsC-TJGqvu2ga72?usp=sharing",
         "featured": true,
         "award": "",
         "folder": true
+    },
+    {
+        "id": "onlyjuan-web",
+        "title": "Only Juan — Freelance Marketplace",
+        "category": "Web Application",
+        "filter": "web",
+        "cardTitle": "Only Juan — Freelance Marketplace",
+        "cardDescription": "A PHP and MySQL web application concept connecting Filipino freelancers with clients. Currently in development.",
+        "cardLabel": "In Development",
+        "year": "In Development",
+        "visualClass": "visual-web",
+        "visualSymbol": "ONLY<br>JUAN",
+        "visualSubtitle": "A freelance marketplace concept",
+        "description": "Only Juan is a web-based freelance marketplace being developed to connect Filipino freelancers and clients. The system includes separate client, freelancer, and administrator roles, freelancer application review, profile and portfolio management, and paid profile-publicity features.",
+        "role": "Web Developer",
+        "tools": "PHP, HTML, CSS, JavaScript, MySQL, XAMPP",
+        "goal": "Build a platform where Filipino freelancers can present their work and connect with potential clients.",
+        "process": "Developing the system with PHP and MySQL, including account roles, verification workflows, freelancer profiles, portfolio features, and administrative controls.",
+        "result": "An active web application project under development and testing in a local XAMPP environment.",
+        "media": "",
+        "link": "",
+        "featured": true,
+        "award": ""
     },
     {
         "id": "ocean",
@@ -1473,11 +1498,11 @@ function renderProjects() {
                  tabindex="0" role="button"
                  aria-label="View ${escapeHTML(project.title)} project details">
             <div class="project-visual">
-                <img class="project-cover-image"
+                ${project.image ? `<img class="project-cover-image"
                      src="${escapeHTML(project.image)}"
                      alt="${escapeHTML(project.title)} project cover"
                      loading="lazy"
-                     decoding="async">
+                     decoding="async">` : `<div class="visual-symbol">${project.visualSymbol || "PROJECT"}</div><span class="visual-subtitle">${escapeHTML(project.visualSubtitle || "")}</span>`}
                 <span class="project-number">PROJECT ${String(index + 1).padStart(2,"0")}</span>
                 <span class="project-open" aria-hidden="true">↗</span>
             </div>
@@ -1559,25 +1584,29 @@ function openProject(projectKey) {
     document.getElementById("modalAward").textContent =
         project.award || "";
 
-    modalLink.href = project.link;
+    modalLink.href = project.link || "#";
     modalLink.textContent = project.folder
         ? "Open Full Brand Presentation ↗"
         : "View Original Project ↗";
+    modalLink.hidden = !project.link;
 
     modalMedia.classList.toggle("folder-media", !!project.folder);
-
-    // Build media only when the visitor opens the project.
-    // This avoids loading every video on the homepage.
     modalMedia.replaceChildren();
 
-    const iframe = document.createElement("iframe");
-    iframe.src = project.media;
-    iframe.title = project.title + " project media";
-    iframe.loading = "lazy";
-    iframe.allow = "autoplay; fullscreen";
-    iframe.allowFullscreen = true;
-
-    modalMedia.appendChild(iframe);
+    if (project.media) {
+        const iframe = document.createElement("iframe");
+        iframe.src = project.media;
+        iframe.title = project.title + " project media";
+        iframe.loading = "lazy";
+        iframe.allow = "autoplay; fullscreen";
+        iframe.allowFullscreen = true;
+        modalMedia.appendChild(iframe);
+    } else {
+        const placeholder = document.createElement("div");
+        placeholder.className = "project-modal-placeholder";
+        placeholder.textContent = project.title;
+        modalMedia.appendChild(placeholder);
+    }
 
     modal.classList.add("open");
     modal.setAttribute("aria-hidden", "false");
