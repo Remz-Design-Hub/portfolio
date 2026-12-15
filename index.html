@@ -1431,9 +1431,6 @@ function renderProjects() {
         });
     });
 
-    if (typeof observer !== "undefined") {
-        document.querySelectorAll(".project-card.reveal").forEach(el => observer.observe(el));
-    }
     applyCurrentFilter();
 }
 
