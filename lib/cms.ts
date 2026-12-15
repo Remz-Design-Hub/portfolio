@@ -14,7 +14,8 @@ export type Project = {
   goal: string
   process: string
   result: string
-  embedUrl: string
+  embedUrl?: string
+  gallery: string[]
   cover: string
 }
 
@@ -34,6 +35,7 @@ export async function getPublishedProjects(): Promise<Project[]> {
       process: data.process,
       result: data.result,
       embedUrl: data.embedUrl,
+      gallery: data.gallery ?? [],
       cover: data.cover,
     }))
 }

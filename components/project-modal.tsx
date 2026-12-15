@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react'
 import { X } from 'lucide-react'
 import type { Project } from '@/lib/cms'
+import { ImageSlider } from '@/components/image-slider'
 
 export function ProjectModal({ project, onClose }: { project: Project | null; onClose: () => void }) {
   const dialogRef = useRef<HTMLDialogElement>(null)
@@ -27,13 +28,19 @@ export function ProjectModal({ project, onClose }: { project: Project | null; on
       {project && (
         <div className="flex max-h-[90dvh] flex-col overflow-y-auto">
           <div className="relative aspect-video w-full shrink-0 bg-muted">
-            <iframe
-              src={project.embedUrl}
-              title={`${project.title} media`}
-              allow="autoplay; fullscreen; picture-in-picture"
-              allowFullScreen
-              className="absolute inset-0 size-full"
-            />
+            {project.gallery.length > 0 ? (
+              <div className="absolute inset-0">
+                <ImageSlider images={project.gallery} title={project.title} />
+              </div>
+            ) : project.embedUrl ? (
+              <iframe
+                src={project.embedUrl}
+                title={`${project.title} media`}
+                allow="autoplay; fullscreen; picture-in-picture"
+                allowFullScreen
+                className="absolute inset-0 size-full"
+              />
+            ) : null}
           </div>
 
           <div className="flex flex-col gap-8 p-6 md:p-8">
