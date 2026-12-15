@@ -22,14 +22,12 @@
     h1 { font-size: clamp(2.1rem, 5vw, 3.4rem); font-weight: 800; line-height: 1.15; margin-bottom: 14px; } h1 span { color: #818cf8; }
     .subtitle { font-size: 1.2rem; color: #e4e4e7; font-weight: 500; margin-bottom: 12px; }
     .desc { color: #a1a1aa; max-width: 640px; margin-bottom: 26px; }
-    .hero-btns, .filters, .tags, .contact-links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .hero-btns, .tags, .contact-links { display: flex; flex-wrap: wrap; gap: 10px; }
     section { padding: 52px 0; border-top: 1px solid #18181b; }
     .sec-label { color: #818cf8; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; }
     h2 { font-size: 1.75rem; font-weight: 700; margin: 4px 0 22px; }
     .video-box { position: relative; width: 100%; padding-bottom: 56.25%; background: #18181b; border: 1px solid #27272a; border-radius: 16px; overflow: hidden; }
     .video-box iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-    .filter-btn { background: #18181b; color: #d4d4d8; border: 1px solid #27272a; padding: 8px 14px; border-radius: 8px; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
-    .filter-btn.active { background: #4f46e5; color: #fff; border-color: #4f46e5; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 22px; margin-top: 22px; }
     .card { background: #18181b; border: 1px solid #27272a; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; }
     .card.placeholder { background: rgba(24,24,27,0.4); border-style: dashed; }
@@ -72,19 +70,16 @@
     <section id="reel">
       <span class="sec-label">Showreel</span>
       <h2>Animation & Multimedia Demo Reel</h2>
-      <div class="video-box"><iframe id="reel-player" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
+      <div class="video-box">
+        <iframe src="PASTE_DRIVE_PREVIEW_LINK_HERE" allow="autoplay; fullscreen" allowfullscreen></iframe>
+      </div>
     </section>
 
     <section id="work">
       <span class="sec-label">Selected Works</span>
       <h2>Featured Projects</h2>
-      <div class="filters">
-        <button class="filter-btn active" onclick="filterProjects('all', this)">All</button>
-        <button class="filter-btn" onclick="filterProjects('animation', this)">2D / 3D Animation</button>
-        <button class="filter-btn" onclick="filterProjects('design', this)">Graphic Design</button>
-      </div>
       <div class="grid">
-        <article class="card" data-category="animation">
+        <article class="card">
           <div>
             <div class="thumb"><span style="color:#a5b4fc;font-size:0.75rem;font-weight:700;">2D SHORT ANIMATION</span><h3 style="font-size:1.6rem;margin:6px 0;">“THROUGH”</h3><span style="color:#a1a1aa;font-size:0.8rem;">Character Animation & Story</span></div>
             <div class="card-body">
@@ -95,21 +90,21 @@
           </div>
           <div class="tags"><span class="tag">Adobe Animate</span><span class="tag">ibisPaint</span></div>
         </article>
-        <article class="card placeholder" data-category="animation">
+        <article class="card placeholder">
           <div>
             <div class="thumb" style="background:#121215;"><span style="color:#71717a;font-size:0.85rem;">[ Slot 02: Next 3D or 2D Animation ]</span></div>
             <div class="card-body"><div class="card-meta"><span style="color:#71717a;">3D / 2D Animation</span></div><h3 style="color:#d4d4d8;">Project Title 02</h3><p>Share your next animation (such as a 3D Blender film or motion graphics piece) to fill this slot.</p></div>
           </div>
           <div class="tags"><span class="tag">Blender</span><span class="tag">After Effects</span></div>
         </article>
-        <article class="card placeholder" data-category="design">
+        <article class="card placeholder">
           <div>
             <div class="thumb" style="background:#121215;"><span style="color:#71717a;font-size:0.85rem;">[ Slot 03: Graphic Design / Branding ]</span></div>
             <div class="card-body"><div class="card-meta"><span style="color:#71717a;">Graphic Design</span></div><h3 style="color:#d4d4d8;">Project Title 03</h3><p>Share your best logo identity, poster, or layout project to showcase your graphic design skills.</p></div>
           </div>
           <div class="tags"><span class="tag">Illustrator</span><span class="tag">Photoshop</span></div>
         </article>
-        <article class="card placeholder" data-category="design">
+        <article class="card placeholder">
           <div>
             <div class="thumb" style="background:#121215;"><span style="color:#71717a;font-size:0.85rem;">[ Slot 04: 3D Modeling / Concept Art ]</span></div>
             <div class="card-body"><div class="card-meta"><span style="color:#71717a;">3D & Visual Art</span></div><h3 style="color:#d4d4d8;">Project Title 04</h3><p>Share a character design, storyboard, or 3D model to complete your 4-project showcase.</p></div>
@@ -132,5 +127,8 @@
     <p style="color:#a1a1aa;font-size:0.95rem;">Looking for an animator, motion designer, or graphic artist? Reach out anytime.</p>
     <div class="contact-links">
       <a href="mailto:remietarcayos@gmail.com" class="btn-primary">remietarcayos@gmail.com</a>
-      <a id="fb-link" target="_blank" rel="noopener noreferrer" class="btn-outline">Facebook: Rem Arcayos</a>
     </div>
+    <p style="color:#52525b;font-size:0.75rem;margin-top:48px;">© 2026 Remie T. Arcayos. Hosted on Vercel.</p>
+  </footer>
+</body>
+</html>
