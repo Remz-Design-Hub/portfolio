@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio Studio | Remie</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{--bg:#0a0a0a;--panel:#141414;--panel2:#1b1b1b;--text:#f5f5f2;--muted:#999995;--line:#30302d;--accent:#c5f467;--danger:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 Arial,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}.wrap{width:min(1180px,calc(100% - 36px));margin:auto}.top{border-bottom:1px solid var(--line);padding:20px 0}.topin{display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-weight:800;font-size:20px}.brand span{color:var(--accent)}a{color:var(--accent)}.muted{color:var(--muted)}main{padding:42px 0 80px}.heading{display:flex;justify-content:space-between;align-items:end;gap:18px;flex-wrap:wrap;margin-bottom:28px}h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:0 0 8px}h2{font-size:20px;margin:0 0 18px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px;margin-bottom:20px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:6px;min-width:0}.field.full{grid-column:1/-1}label{font-size:13px;color:#d6d6d0}input,textarea,select{width:100%;background:#0e0e0e;border:1px solid #3a3a36;border-radius:7px;padding:11px 12px;color:var(--text)}textarea{min-height:85px;resize:vertical}input:focus,textarea:focus,select:focus{outline:2px solid #789b36;border-color:var(--accent)}.btn{border:1px solid var(--line);border-radius:7px;padding:10px 15px;background:#20201d;color:var(--text);font-weight:700}.btn.primary{background:var(--accent);color:#111;border-color:var(--accent)}.btn.danger{color:var(--danger);border-color:#754040}.btn:disabled{opacity:.45;cursor:not-allowed}.status{padding:11px 13px;border-radius:7px;background:#20201d;color:#ddd;margin-top:12px;white-space:pre-wrap}.status.good{border:1px solid #4d7134}.status.bad{border:1px solid #754040;color:#ffb0b0}.project-list{display:grid;gap:10px}.project{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:14px;border:1px solid var(--line);border-radius:8px;background:#101010}.project strong{display:block}.project small{color:var(--muted)}.project-actions{display:flex;gap:8px;flex-wrap:wrap}.check{display:flex;align-items:center;gap:9px}.check input{width:auto;accent-color:var(--accent)}.hidden{display:none!important}.note{font-size:13px;color:var(--muted);margin-top:8px}.tokenline{display:grid;grid-template-columns:1fr auto;gap:10px}.form-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.pill{color:var(--accent);font-size:12px;border:1px solid #4b6330;padding:3px 8px;border-radius:30px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.tokenline{grid-template-columns:1fr}.project{align-items:flex-start;flex-direction:column}.heading{align-items:flex-start}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap topin"><div class="brand">Remie<span>.</span> <span style="color:#aaa;font-size:13px;font-weight:400">PORTFOLIO STUDIO</span></div><a href="./index.html" target="_blank" rel="noopener">Open public portfolio ↗</a></div></header>
+<main class="wrap">
+<div class="heading"><div><h1>Project manager</h1><div class="muted">Manage the work displayed on your public portfolio.</div></div><span class="pill">GitHub storage</span></div>
+<section class="panel" id="connectPanel">
+<h2>1. Connect to GitHub</h2>
+<p class="muted">Create a fine-grained personal access token for this repository with <b>Contents: Read and write</b> permission. The token is used only in this browser tab and is not saved to the website or browser storage.</p>
+<div class="tokenline"><input id="token" type="password" autocomplete="off" placeholder="Paste your GitHub token (github_pat_…)"><button class="btn primary" id="connectBtn">Connect</button></div>
+<div class="note">GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens. Select only <b>Remz-Design-Hub/portfolio</b>.</div>
+<div id="connectStatus" class="status" aria-live="polite">Not connected.</div>
+</section>
+<section class="panel hidden" id="managerPanel">
+<div class="row" style="justify-content:space-between;margin-bottom:16px"><h2 style="margin:0">2. Your projects</h2><div class="row"><button class="btn" id="reloadBtn">Reload</button><button class="btn" id="disconnectBtn">Disconnect</button></div></div>
+<div id="projectList" class="project-list"></div>
+</section>
+<section class="panel hidden" id="editorPanel">
+<h2 id="editorHeading">Add project</h2>
+<form id="projectForm">
+<div class="grid">
+<div class="field"><label for="id">Project ID (short, unique)</label><input id="id" required pattern="[a-z0-9-]+" placeholder="my-new-project"></div>
+<div class="field"><label for="title">Project title</label><input id="title" required></div>
+<div class="field"><label for="category">Category shown</label><input id="category" required placeholder="2D Animation"></div>
+<div class="field"><label for="filter">Filter group</label><select id="filter"><option value="animation">2D/3D Animation</option><option value="graphic">Graphic Design</option></select></div>
+<div class="field"><label for="cardTitle">Card title</label><input id="cardTitle"></div>
+<div class="field"><label for="cardLabel">Card label / year</label><input id="cardLabel" placeholder="Animated Short / 2026"></div>
+<div class="field full"><label for="cardDescription">Short card description</label><textarea id="cardDescription"></textarea></div>
+<div class="field"><label for="visualClass">Visual style class</label><select id="visualClass"><option value="visual-through">Warm / Through</option><option value="visual-seed">Green / Seed</option><option value="visual-juan">Gold / Juan</option><option value="visual-ocean">Blue / Ocean</option></select></div>
+<div class="field"><label for="visualSymbol">Large visual text</label><input id="visualSymbol" placeholder="PROJECT NAME"></div>
+<div class="field"><label for="visualSubtitle">Small visual subtitle</label><input id="visualSubtitle"></div>
+<div class="field"><label for="role">My role</label><input id="role"></div>
+<div class="field"><label for="tools">Tools used</label><input id="tools" placeholder="Blender, Illustrator"></div>
+<div class="field full"><label for="description">Full project description</label><textarea id="description"></textarea></div>
+<div class="field full"><label for="goal">The goal</label><textarea id="goal"></textarea></div>
+<div class="field full"><label for="process">The process</label><textarea id="process"></textarea></div>
+<div class="field full"><label for="result">The result</label><textarea id="result"></textarea></div>
+<div class="field"><label for="media">Media preview URL (Drive preview or video embed)</label><input id="media" type="url" placeholder="https://..."></div>
+<div class="field"><label for="link">Original project URL</label><input id="link" type="url" placeholder="https://..."></div>
+<div class="field full"><label for="award">Award (optional)</label><input id="award" placeholder="★ GRAND CHAMPION — ..."></div>
+<div class="field full"><label class="check"><input id="featured" type="checkbox" checked> Featured project</label></div>
+</div>
+<div class="form-actions"><button class="btn primary" type="submit" id="saveBtn">Save project to GitHub</button><button class="btn" type="button" id="newBtn">Clear / New</button><button class="btn danger" type="button" id="deleteBtn">Delete this project</button></div>
+<div id="saveStatus" class="status" aria-live="polite">Changes are not saved until you press Save.</div>
+</form>
+</section>
+<section class="panel"><h2>How publishing works</h2><p class="muted">Saving updates <code>projects.json</code> in your GitHub repository. Your public portfolio reads that file automatically. GitHub Pages may take a short moment to show the latest changes.</p><p class="note">Media is linked using URLs (for example, Google Drive). This dashboard does not upload image or video files. Never paste your GitHub token into the public portfolio or share it with anyone.</p></section>
+</main>
+<script>
+const OWNER="Remz-Design-Hub", REPO="portfolio", PATH="projects.json", API="https://api.github.com";
+let token="", projects=[], fileSha="", editingId=null;
+const $=id=>document.getElementById(id);
+function status(id,msg,kind=""){const el=$(id);el.textContent=msg;el.className="status "+kind}
+function headers(){return {"Accept":"application/vnd.github+json","Authorization":"Bearer "+token,"X-GitHub-Api-Version":"2022-11-28"}}
+async function github(path,options={}){const r=await fetch(API+path,{...options,headers:{...headers(),...(options.headers||{})}});const data=await r.json().catch(()=>({}));if(!r.ok)throw new Error(data.message||"GitHub request failed ("+r.status+")");return data}
+async function loadData(){const data=await github("/repos/"+OWNER+"/"+REPO+"/contents/"+PATH);fileSha=data.sha;projects=JSON.parse(decodeURIComponent(escape(atob(data.content.replace(/\n/g,"")))));if(!Array.isArray(projects))throw new Error("projects.json is not an array");renderList()}
+function renderList(){const list=$("projectList");list.replaceChildren();if(!projects.length){list.textContent="No projects yet. Add your first project below.";return}projects.forEach(p=>{const row=document.createElement("div");row.className="project";const info=document.createElement("div");const title=document.createElement("strong");title.textContent=p.title||p.id;const sub=document.createElement("small");sub.textContent=(p.category||"Uncategorized")+" · "+p.id;info.append(title,sub);const actions=document.createElement("div");actions.className="project-actions";const edit=document.createElement("button");edit.className="btn";edit.textContent="Edit";edit.onclick=()=>editProject(p.id);const del=document.createElement("button");del.className="btn danger";del.textContent="Delete";del.onclick=()=>deleteProject(p.id);actions.append(edit,del);row.append(info,actions);list.append(row)})}
+function readForm(){const get=id=>$(id).value.trim();return {id:get("id"),title:get("title"),category:get("category"),filter:get("filter"),cardTitle:get("cardTitle")||get("title"),cardDescription:get("cardDescription"),cardLabel:get("cardLabel"),year:get("cardLabel"),visualClass:get("visualClass"),visualSymbol:get("visualSymbol")||get("title"),visualSubtitle:get("visualSubtitle"),description:get("description"),role:get("role"),tools:get("tools"),goal:get("goal"),process:get("process"),result:get("result"),media:get("media"),link:get("link"),award:get("award"),featured:$("featured").checked}}
+function fillForm(p){Object.keys(p).forEach(key=>{if($(key)){if(key==="featured")$(key).checked=!!p[key];else $(key).value=p[key]??""}});$("id").readOnly=!!editingId;$("deleteBtn").classList.toggle("hidden",!editingId);$("editorHeading").textContent=editingId?"Edit project: "+p.title:"Add project"}
+function newProject(){editingId=null;$("projectForm").reset();$("id").readOnly=false;$("featured").checked=true;$("deleteBtn").classList.add("hidden");$("editorHeading").textContent="Add project";status("saveStatus","Ready for a new project.")}
+function editProject(id){const p=projects.find(x=>x.id===id);if(!p)return;editingId=id;fillForm(p);$("editorPanel").scrollIntoView({behavior:"smooth"})}
+async function saveData(){status("saveStatus","Saving to GitHub…");const content=btoa(unescape(encodeURIComponent(JSON.stringify(projects,null,2))));const result=await github("/repos/"+OWNER+"/"+REPO+"/contents/"+PATH,{method:"PUT",body:JSON.stringify({message:"Update portfolio projects",content,sha:fileSha})});fileSha=result.content.sha;renderList();status("saveStatus","Saved to GitHub. Your public portfolio will update after GitHub Pages rebuilds.","good")}
+async function deleteProject(id){const p=projects.find(x=>x.id===id);if(!p||!confirm('Delete "'+p.title+'" from your portfolio? This change will be committed to GitHub.'))return;const old=projects;projects=projects.filter(x=>x.id!==id);try{await saveData();if(editingId===id)newProject()}catch(e){projects=old;renderList();status("saveStatus",e.message,"bad")}}
+$("connectBtn").onclick=async()=>{token=$("token").value.trim();if(!token){status("connectStatus","Paste a GitHub token first.","bad");return}try{status("connectStatus","Checking repository access…");await loadData();$("managerPanel").classList.remove("hidden");$("editorPanel").classList.remove("hidden");status("connectStatus","Connected. Loaded "+projects.length+" projects.","good");$("token").value="";$("token").placeholder="Connected for this tab";}catch(e){token="";status("connectStatus",e.message+" Check that the token has Contents: Read and write access to this repository.","bad")}};
+$("reloadBtn").onclick=async()=>{try{await loadData();status("saveStatus","Latest project list loaded from GitHub.","good")}catch(e){status("saveStatus",e.message,"bad")}};
+$("disconnectBtn").onclick=()=>{token="";projects=[];fileSha="";$("managerPanel").classList.add("hidden");$("editorPanel").classList.add("hidden");$("token").value="";$("token").placeholder="Paste your GitHub token (github_pat_…)";status("connectStatus","Disconnected.")};
+$("newBtn").onclick=newProject;
+$("projectForm").onsubmit=async e=>{e.preventDefault();const p=readForm();if(!p.id||!p.title){status("saveStatus","Project ID and title are required.","bad");return}if(!editingId&&projects.some(x=>x.id===p.id)){status("saveStatus","That project ID already exists. Choose another one.","bad");return}if(editingId&&p.id!==editingId){status("saveStatus","Keep the original project ID when editing.","bad");return}const old=projects;projects=editingId?projects.map(x=>x.id===editingId?p:x):[...projects,p];try{await saveData();editingId=p.id;fillForm(p)}catch(err){projects=old;renderList();status("saveStatus",err.message,"bad")}};
+$("deleteBtn").onclick=()=>editingId&&deleteProject(editingId);
+</script>
+</body>
+</html>
