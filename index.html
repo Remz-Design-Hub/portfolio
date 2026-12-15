@@ -1117,8 +1117,7 @@ footer {
         </h2>
 
         <p class="section-description">
-            A collection of my creative work, exploring animation,
-            design, and visual storytelling.
+            A collection of my creative work across animation, design, and visual storytelling.
         </p>
 
         <div class="video-frame">
@@ -1421,9 +1420,9 @@ let projects = [
         "visualSubtitle": "From growth to production",
         "description": "An educational 3D documentary film illustrating the complete lifecycle of tomato production, from seed germination and plant ripening to harvesting and tomato juice manufacturing.",
         "role": "Director, Editor, Scriptwriter & Storyboard Artist; shared 3D modeling and animation",
-        "tools": "Blender 3D",
+        "tools": "Blender, CapCut, Canva",
         "goal": "Explain the tomato production process through engaging 3D visual storytelling.",
-        "process": "Directed and edited the project, developed the script and storyboard, and collaborated with Alison De Guzman on 3D modeling and animation using Blender.",
+        "process": "Directed and edited the project, developed the script and storyboard, and collaborated with Alison De Guzman on 3D modeling and animation using Blender. CapCut and Canva were used in the post-production workflow.",
         "result": "Produced an educational 3D documentary that transforms an agricultural process into an engaging multimedia experience.",
         "media": "https://drive.google.com/file/d/1bjdugr9Iomx0smetEqajsT3u_iHS6X_s/preview",
         "link": "https://drive.google.com/file/d/1bjdugr9Iomx0smetEqajsT3u_iHS6X_s/view?usp=sharing",
@@ -1518,7 +1517,7 @@ function renderProjects() {
                  data-project="${escapeHTML(project.id)}"
                  tabindex="0" role="button"
                  aria-label="View ${escapeHTML(project.title)} project details">
-            <div class="project-visual">
+            <div class="project-visual ${escapeHTML(project.visualClass || "")}">
                 ${project.image ? `<img class="project-cover-image"
                      src="${escapeHTML(project.image)}"
                      alt="${escapeHTML(project.title)} project cover"
