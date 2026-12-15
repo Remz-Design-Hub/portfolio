@@ -34,7 +34,7 @@
     @media (max-width: 480px) { .grid { grid-template-columns: 1fr; } }
     .card { background: #18181b; border: 1px solid #27272a; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; }
     .media-wrap { position: relative; width: 100%; aspect-ratio: 16/9; background: #111113; border-bottom: 1px solid #27272a; overflow: hidden; }
-    .media-wrap iframe, .media-wrap img { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+    .media-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
     .card-body { padding: 22px; }
     .card-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; color: #818cf8; font-weight: 700; text-transform: uppercase; margin-bottom: 8px; }
     .award-pill { background: rgba(245,158,11,0.15); color: #fbbf24; border: 1px solid rgba(245,158,11,0.35); padding: 2px 8px; border-radius: 6px; font-size: 0.7rem; }
@@ -42,7 +42,7 @@
     .card p { font-size: 0.9rem; color: #a1a1aa; }
     .tags { padding: 0 22px 22px; }
     .tag { background: #27272a; color: #e4e4e7; font-size: 0.75rem; padding: 4px 10px; border-radius: 6px; }
-    footer { padding: 60px 0; border-top: 1px solid #18181b; text-align: center; }
+    .contact-box { padding: 60px 0; border-top: 1px solid #18181b; text-align: center; }
     .contact-links { justify-content: center; margin-top: 22px; }
   </style>
 </head>
@@ -113,7 +113,7 @@
 
         <article class="card" data-category="design">
           <div>
-            <div class="media-wrap"><img id="img-onlyjuan" alt="Only Juan Logo Design" /></div>
+            <div class="media-wrap"><iframe id="img-onlyjuan" allowfullscreen></iframe></div>
             <div class="card-body">
               <div class="card-meta"><span>Graphic Design</span><span style="color:#71717a;">Brand Identity</span></div>
               <h3>Only Juan Logo</h3>
@@ -125,7 +125,7 @@
 
         <article class="card" data-category="design">
           <div>
-            <div class="media-wrap"><img id="img-karagatan" alt="Ang Karagatan ay Alagaan Artwork" /></div>
+            <div class="media-wrap"><iframe id="img-karagatan" allowfullscreen></iframe></div>
             <div class="card-body">
               <div class="card-meta"><span>Graphic Design</span><span class="award-pill">★ Grand Champion</span></div>
               <h3>Ang Karagatan ay Alagaan</h3>
@@ -143,7 +143,7 @@
       <p class="desc">I am a Bachelor of Science in Entertainment and Multimedia Computing (Major in Animation) graduate passionate about bringing characters, educational stories, and visual brand identities to life across 2D animation, 3D modeling, motion graphics, and digital illustration.</p>
       <div class="tags" style="padding:0;"><span class="tag">Adobe Animate</span><span class="tag">Blender 3D</span><span class="tag">Adobe Illustrator</span><span class="tag">ibisPaint</span><span class="tag">After Effects</span><span class="tag">Premiere Pro</span><span class="tag">Adobe Photoshop</span></div>
     </section>
-  </main>
 
-  <footer id="contact" class="container">
-    <h2>Let’s Create Together</h2>
+    <div id="contact" class="contact-box">
+      <h2>Let’s Create Together</h2>
+      <p style="color:#a1a1aa;font-size:0.95rem;">Looking for an animator, 3D artist, or graphic designer? Reach out anytime.</p>
