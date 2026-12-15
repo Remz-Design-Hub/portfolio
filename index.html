@@ -9,9 +9,9 @@
     html { scroll-behavior: smooth; }
     body { background: #09090b; color: #f4f4f5; font-family: system-ui, -apple-system, sans-serif; line-height: 1.6; }
     a { text-decoration: none; color: inherit; }
-    .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+    .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
     header { position: sticky; top: 0; background: rgba(9,9,11,0.92); backdrop-filter: blur(10px); border-bottom: 1px solid #27272a; z-index: 50; }
-    .nav-wrap { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; max-width: 960px; margin: 0 auto; }
+    .nav-wrap { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; max-width: 1000px; margin: 0 auto; }
     .logo { font-weight: 800; font-size: 1.1rem; } .logo span { color: #818cf8; }
     nav { display: flex; gap: 18px; align-items: center; font-size: 0.9rem; color: #d4d4d8; }
     .btn-primary { background: #4f46e5; color: #fff !important; padding: 8px 16px; border-radius: 8px; font-weight: 600; }
@@ -21,22 +21,26 @@
     .badge { display: inline-block; background: rgba(99,102,241,0.15); color: #818cf8; border: 1px solid rgba(99,102,241,0.3); padding: 4px 12px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; margin-bottom: 18px; }
     h1 { font-size: clamp(2.1rem, 5vw, 3.4rem); font-weight: 800; line-height: 1.15; margin-bottom: 14px; } h1 span { color: #818cf8; }
     .subtitle { font-size: 1.2rem; color: #e4e4e7; font-weight: 500; margin-bottom: 12px; }
-    .desc { color: #a1a1aa; max-width: 640px; margin-bottom: 26px; }
-    .hero-btns, .tags, .contact-links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .desc { color: #a1a1aa; max-width: 660px; margin-bottom: 26px; }
+    .hero-btns, .filters, .tags, .contact-links { display: flex; flex-wrap: wrap; gap: 10px; }
     section { padding: 52px 0; border-top: 1px solid #18181b; }
     .sec-label { color: #818cf8; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; }
     h2 { font-size: 1.75rem; font-weight: 700; margin: 4px 0 22px; }
     .video-box { position: relative; width: 100%; padding-bottom: 56.25%; background: #18181b; border: 1px solid #27272a; border-radius: 16px; overflow: hidden; }
     .video-box iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 22px; margin-top: 22px; }
+    .filter-btn { background: #18181b; color: #d4d4d8; border: 1px solid #27272a; padding: 8px 14px; border-radius: 8px; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+    .filter-btn.active { background: #4f46e5; color: #fff; border-color: #4f46e5; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 24px; margin-top: 22px; }
+    @media (max-width: 480px) { .grid { grid-template-columns: 1fr; } }
     .card { background: #18181b; border: 1px solid #27272a; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; }
-    .card.placeholder { background: rgba(24,24,27,0.4); border-style: dashed; }
-    .thumb { aspect-ratio: 16/9; background: linear-gradient(135deg, #1e1b4b, #18181b); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center; border-bottom: 1px solid #27272a; }
-    .card-body { padding: 20px; }
-    .card-meta { display: flex; justify-content: space-between; font-size: 0.75rem; color: #818cf8; font-weight: 700; text-transform: uppercase; margin-bottom: 8px; }
-    .card h3 { font-size: 1.2rem; margin-bottom: 8px; }
+    .media-wrap { position: relative; width: 100%; aspect-ratio: 16/9; background: #111113; border-bottom: 1px solid #27272a; overflow: hidden; }
+    .media-wrap iframe, .media-wrap img { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+    .card-body { padding: 22px; }
+    .card-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; color: #818cf8; font-weight: 700; text-transform: uppercase; margin-bottom: 8px; }
+    .award-pill { background: rgba(245,158,11,0.15); color: #fbbf24; border: 1px solid rgba(245,158,11,0.35); padding: 2px 8px; border-radius: 6px; font-size: 0.7rem; }
+    .card h3 { font-size: 1.25rem; margin-bottom: 8px; color: #fff; }
     .card p { font-size: 0.9rem; color: #a1a1aa; }
-    .tags { padding: 0 20px 20px; }
+    .tags { padding: 0 22px 22px; }
     .tag { background: #27272a; color: #e4e4e7; font-size: 0.75rem; padding: 4px 10px; border-radius: 6px; }
     footer { padding: 60px 0; border-top: 1px solid #18181b; text-align: center; }
     .contact-links { justify-content: center; margin-top: 22px; }
@@ -60,7 +64,7 @@
       <span class="badge">Available for Freelance & Studio Roles</span>
       <h1>Hi, I’m <span>Remie T. Arcayos</span>.</h1>
       <p class="subtitle">2D/3D Animator, Motion Designer & Graphic Artist</p>
-      <p class="desc">Graduate of Bachelor of Science in Entertainment and Multimedia Computing (Major in Animation). I craft expressive character animations, 3D renders, and visual designs built to tell clear, memorable stories across screens.</p>
+      <p class="desc">Graduate of Bachelor of Science in Entertainment and Multimedia Computing (Major in Animation). I craft expressive character animations, 3D educational documentaries, and award-winning visual designs built to tell clear, memorable stories.</p>
       <div class="hero-btns">
         <a href="#reel" class="btn-white">Watch Demo Reel</a>
         <a href="#work" class="btn-outline">Explore Projects</a>
@@ -70,18 +74,22 @@
     <section id="reel">
       <span class="sec-label">Showreel</span>
       <h2>Animation & Multimedia Demo Reel</h2>
-      <div class="video-box">
-        <iframe id="reel-player" allow="autoplay; fullscreen" allowfullscreen></iframe>
-      </div>
+      <div class="video-box"><iframe id="reel-player" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
     </section>
 
     <section id="work">
       <span class="sec-label">Selected Works</span>
       <h2>Featured Projects</h2>
+      <div class="filters">
+        <button class="filter-btn active" onclick="filterProjects('all', this)">All (4)</button>
+        <button class="filter-btn" onclick="filterProjects('animation', this)">2D / 3D Animation</button>
+        <button class="filter-btn" onclick="filterProjects('design', this)">Graphic Design</button>
+      </div>
+
       <div class="grid">
-        <article class="card">
+        <article class="card" data-category="animation">
           <div>
-            <div class="thumb"><span style="color:#a5b4fc;font-size:0.75rem;font-weight:700;">2D SHORT ANIMATION</span><h3 style="font-size:1.6rem;margin:6px 0;">“THROUGH”</h3><span style="color:#a1a1aa;font-size:0.8rem;">Character Animation & Story</span></div>
+            <div class="media-wrap"><iframe id="vid-through" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
             <div class="card-body">
               <div class="card-meta"><span>2D Animation</span><span style="color:#71717a;">Animator & Illustrator</span></div>
               <h3>Through</h3>
@@ -90,26 +98,41 @@
           </div>
           <div class="tags"><span class="tag">Adobe Animate</span><span class="tag">ibisPaint</span></div>
         </article>
-        <article class="card placeholder">
+
+        <article class="card" data-category="animation">
           <div>
-            <div class="thumb" style="background:#121215;"><span style="color:#71717a;font-size:0.85rem;">[ Slot 02: Next 3D or 2D Animation ]</span></div>
-            <div class="card-body"><div class="card-meta"><span style="color:#71717a;">3D / 2D Animation</span></div><h3 style="color:#d4d4d8;">Project Title 02</h3><p>Share your next animation (such as a 3D Blender film or motion graphics piece) to fill this slot.</p></div>
+            <div class="media-wrap"><iframe id="vid-seed" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
+            <div class="card-body">
+              <div class="card-meta"><span>3D Animation</span><span style="color:#71717a;">3D Artist & Animator</span></div>
+              <h3>Seed to Shelf</h3>
+              <p>An educational 3D documentary film illustrating every stage of tomato production—from seed germination, plant growth, and fruit ripening to harvesting and processing into finished tomato juice.</p>
+            </div>
           </div>
-          <div class="tags"><span class="tag">Blender</span><span class="tag">After Effects</span></div>
+          <div class="tags"><span class="tag">Blender 3D</span></div>
         </article>
-        <article class="card placeholder">
+
+        <article class="card" data-category="design">
           <div>
-            <div class="thumb" style="background:#121215;"><span style="color:#71717a;font-size:0.85rem;">[ Slot 03: Graphic Design / Branding ]</span></div>
-            <div class="card-body"><div class="card-meta"><span style="color:#71717a;">Graphic Design</span></div><h3 style="color:#d4d4d8;">Project Title 03</h3><p>Share your best logo identity, poster, or layout project to showcase your graphic design skills.</p></div>
+            <div class="media-wrap"><img id="img-onlyjuan" alt="Only Juan Logo Design" /></div>
+            <div class="card-body">
+              <div class="card-meta"><span>Graphic Design</span><span style="color:#71717a;">Brand Identity</span></div>
+              <h3>Only Juan Logo</h3>
+              <p>Official brand identity created for a web-based freelance platform dedicated exclusively to Filipino artists and creatives, celebrating Pinoy talent and craftsmanship.</p>
+            </div>
           </div>
-          <div class="tags"><span class="tag">Illustrator</span><span class="tag">Photoshop</span></div>
+          <div class="tags"><span class="tag">Adobe Illustrator</span></div>
         </article>
-        <article class="card placeholder">
+
+        <article class="card" data-category="design">
           <div>
-            <div class="thumb" style="background:#121215;"><span style="color:#71717a;font-size:0.85rem;">[ Slot 04: 3D Modeling / Concept Art ]</span></div>
-            <div class="card-body"><div class="card-meta"><span style="color:#71717a;">3D & Visual Art</span></div><h3 style="color:#d4d4d8;">Project Title 04</h3><p>Share a character design, storyboard, or 3D model to complete your 4-project showcase.</p></div>
+            <div class="media-wrap"><img id="img-karagatan" alt="Ang Karagatan ay Alagaan Artwork" /></div>
+            <div class="card-body">
+              <div class="card-meta"><span>Graphic Design</span><span class="award-pill">★ Grand Champion</span></div>
+              <h3>Ang Karagatan ay Alagaan</h3>
+              <p>Declared Grand Champion at the Huwaran 2026 Art Competition (September 2026), organized by the UN Sustainable Development Solutions Network – Youth Philippines, advocating marine conservation.</p>
+            </div>
           </div>
-          <div class="tags"><span class="tag">Blender 3D</span><span class="tag">ibisPaint</span></div>
+          <div class="tags"><span class="tag">Adobe Illustrator</span></div>
         </article>
       </div>
     </section>
@@ -117,25 +140,10 @@
     <section id="about">
       <span class="sec-label">Background</span>
       <h2>About & Creative Toolkit</h2>
-      <p class="desc">I am a Bachelor of Science in Entertainment and Multimedia Computing (Major in Animation) graduate passionate about bringing characters, stories, and visual identities to life across 2D animation, 3D modeling, motion graphics, and brand design.</p>
-      <div class="tags" style="padding:0;"><span class="tag">Adobe Animate</span><span class="tag">Blender 3D</span><span class="tag">ibisPaint</span><span class="tag">After Effects</span><span class="tag">Premiere Pro</span><span class="tag">Photoshop & Illustrator</span></div>
+      <p class="desc">I am a Bachelor of Science in Entertainment and Multimedia Computing (Major in Animation) graduate passionate about bringing characters, educational stories, and visual brand identities to life across 2D animation, 3D modeling, motion graphics, and digital illustration.</p>
+      <div class="tags" style="padding:0;"><span class="tag">Adobe Animate</span><span class="tag">Blender 3D</span><span class="tag">Adobe Illustrator</span><span class="tag">ibisPaint</span><span class="tag">After Effects</span><span class="tag">Premiere Pro</span><span class="tag">Adobe Photoshop</span></div>
     </section>
   </main>
 
   <footer id="contact" class="container">
     <h2>Let’s Create Together</h2>
-    <p style="color:#a1a1aa;font-size:0.95rem;">Looking for an animator, motion designer, or graphic artist? Reach out anytime.</p>
-    <div class="contact-links">
-      <a href="mailto:remietarcayos@gmail.com" class="btn-primary">remietarcayos@gmail.com</a>
-      <a id="fb-link" target="_blank" rel="noopener noreferrer" class="btn-outline">Facebook: Rem Arcayos</a>
-    </div>
-    <p style="color:#52525b;font-size:0.75rem;margin-top:48px;">© 2026 Remie T. Arcayos. Hosted on Vercel.</p>
-  </footer>
-
-  <script>
-    const h = ["https:/", "drive.google.com", "file", "d", "1mDzKFhfn_1OZlf9LC_ct2bEab5CNRtV5", "preview"].join("/");
-    document.getElementById("reel-player").src = h;
-    document.getElementById("fb-link").href = ["https:/", "https://facebook.com", "share", "1DCKaWkMfw", "?mibextid=wwXIfr"].join("/");
-  </script>
-</body>
-</html>
