@@ -307,41 +307,6 @@ img, iframe {
     letter-spacing: 1.5px;
 }
 
-/* SHOWREEL */
-
-.showreel {
-    background: #101010;
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-}
-
-.video-frame {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    background: #171717;
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    overflow: hidden;
-    margin-top: 42px;
-}
-
-.video-frame iframe {
-    width: 100%;
-    height: 100%;
-    border: 0;
-}
-
-.showreel-caption {
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 18px;
-    color: var(--muted);
-    font-size: .78rem;
-}
-
 /* PROJECTS */
 
 .work-header {
@@ -440,11 +405,6 @@ img, iframe {
         linear-gradient(135deg, #33261b, #a56837 55%, #17120e);
 }
 
- .visual-web {
-    background:
-        radial-gradient(circle at 75% 20%, rgba(197,244,103,.3), transparent 30%),
-        linear-gradient(135deg, #17291b, #101010 60%, #344c29);
-}
 
 .project-modal-placeholder {
     width: 100%;
@@ -1087,12 +1047,12 @@ footer {
             </p>
 
             <div class="hero-actions">
-                <a href="#showreel" class="btn btn-primary">
-                    Watch Showreel <span>↗</span>
+                <a href="#work" class="btn btn-primary">
+                    Explore My Work <span>↓</span>
                 </a>
 
-                <a href="#work" class="btn btn-outline">
-                    Explore Work <span>↓</span>
+                <a href="#contact" class="btn btn-outline">
+                    Get in Touch <span>↗</span>
                 </a>
             </div>
 
@@ -1100,41 +1060,9 @@ footer {
 
         <div class="hero-bottom">
             <span>Multimedia Creative</span>
-            <span>Based in the Philippines</span>
+            <span>Based in Cadiz City, Negros Occidental</span>
             <span>Visuals with Purpose.</span>
         </div>
-    </div>
-</section>
-
-<!-- SHOWREEL -->
-<section class="section showreel" id="showreel">
-    <div class="container reveal">
-
-        <div class="section-label">01 / Showreel</div>
-
-        <h2 class="section-heading">
-            A glimpse into<br>my creative world.
-        </h2>
-
-        <p class="section-description">
-            A collection of my creative work across animation, design, and visual storytelling.
-        </p>
-
-        <div class="video-frame">
-            <iframe
-                src="https://drive.google.com/file/d/1Lm5s4m301ujfIZyE3UgqX1rVQInNna5S/preview"
-                title="Remie T. Arcayos Creative Showreel"
-                allow="autoplay; fullscreen"
-                allowfullscreen
-                loading="lazy">
-            </iframe>
-        </div>
-
-        <div class="showreel-caption">
-            <span>CREATIVE SHOWREEL</span>
-            <span>Animation · Design · Visual Storytelling</span>
-        </div>
-
     </div>
 </section>
 
@@ -1158,8 +1086,6 @@ footer {
                         aria-pressed="false">2D/3D Animation</button>
                 <button class="filter-btn" data-filter="graphic"
                         aria-pressed="false">Graphic Design</button>
-                <button class="filter-btn" data-filter="web"
-                        aria-pressed="false">Web & Interactive</button>
             </div>
         </div>
 
@@ -1179,7 +1105,7 @@ footer {
 
             <div class="about-copy">
                 <p>
-                    I'm Remie T. Arcayos, currently pursuing a Bachelor of Science in Entertainment Multimedia Computing, majoring in Animation, at the State University of Northern Negros in Sagay City, Negros Occidental.
+                    I'm Remie T. Arcayos, a multimedia artist, graphic designer, and animator based in Cadiz City, Negros Occidental. I'm currently pursuing a Bachelor of Science in Entertainment Multimedia Computing, majoring in Animation, at the State University of Northern Negros.
                 </p>
 
                 <p>
@@ -1240,8 +1166,7 @@ footer {
         <h2 class="section-heading">Learning through<br>creative work.</h2>
         <div class="info-grid experience-grid">
             <article class="info-panel"><span class="item-kicker">2022</span><h3>Graphic Artist — TOLINTINE STAR</h3><p>Contributed graphic-art work for the TOLINTINE STAR publication at UNO-R College, Bacolod.</p></article>
-            <article class="info-panel"><span class="item-kicker">AY 2024–2025</span><h3>President — AMAYA</h3><p>Led the Association of Multimedia Artists and Young Animators at SUNN, supporting student creatives and activities related to multimedia arts and animation.</p></article>
-            <article class="info-panel"><span class="item-kicker">2026</span><h3>VP-External — AMAYA</h3><p>Later identified as the organization's Vice President for External Affairs. This entry reflects the role shared in 2026.</p></article>
+            <article class="info-panel"><span class="item-kicker">2023–2027 · Student Organization Leadership</span><h3>AMAYA Leadership & Creative Service</h3><p>Association of Multimedia and Young Animators (AMAYA), SUNN.</p><ul><li>Layout Artist & Public Relations Officer — AY 2023–2024</li><li>President — AY 2024–2025</li><li>Vice President — AY 2025–2026</li><li>Student Adviser — AY 2026–2027</li></ul></article>
             <article class="info-panel"><span class="item-kicker">Community Leadership</span><h3>SK Kagawad</h3><p>Serves in a youth-leadership role at the barangay level.</p></article>
             <article class="info-panel education-panel"><span class="item-kicker">Undergraduate</span><h3>State University of Northern Negros</h3><p>Bachelor of Science in Entertainment Multimedia Computing<br>Major in Animation<br><strong>Currently pursuing the degree.</strong></p></article>
         </div>
@@ -1256,6 +1181,7 @@ footer {
         <div class="awards-list">
             <article class="award-row"><span class="award-year">2025</span><div><h3>Champion — Infographics Making Contest</h3><p>Philippine Statistics Authority (PSA) Negros Occidental, 36th National Statistics Month. SDG- and data-themed infographic competition.</p></div></article>
             <article class="award-row"><span class="award-year">2024</span><div><h3>Best Film Poster</h3><p>Sine Negrense, Bacolod.</p></div></article>
+            <article class="award-row"><span class="award-year">2026</span><div><h3>Top 16 Most Creative Artist</h3><p>UN SDSN Philippines Digital Art Competition.</p></div></article>
             <article class="award-row"><span class="award-year">Top 30</span><div><h3>UN SDSN Philippines Digital Art Competition</h3><p>Recognized among the Top 30 entries in a digital art competition organized by the UN Sustainable Development Solutions Network Philippines.</p></div></article>
         </div>
     </div>
@@ -1278,17 +1204,10 @@ footer {
         </p>
 
         <div class="contact-actions">
-            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=remietarcayos@gmail.com" target="_blank" rel="noopener noreferrer"
-               class="btn btn-primary">
-                Let's Talk <span>↗</span>
-            </a>
-
-            <a href="https://www.facebook.com/share/1G5s9zkw7t/?mibextid=wwXIfr"
-               target="_blank"
-               rel="noopener noreferrer"
-               class="btn btn-outline">
-                Facebook <span>↗</span>
-            </a>
+            <a href="mailto:remietarcayos@gmail.com" class="btn btn-primary">Email Me <span>↗</span></a>
+            <a href="tel:+639765811302" class="btn btn-outline">Call: +63 976 581 1302</a>
+            <a href="https://t.me/+639765811302" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Telegram <span>↗</span></a>
+            <a href="https://www.facebook.com/share/1G5s9zkw7t/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Facebook <span>↗</span></a>
         </div>
 
     </div>
@@ -1306,10 +1225,10 @@ footer {
         </p>
 
         <div class="footer-social">
-            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=remietarcayos@gmail.com" target="_blank" rel="noopener noreferrer">Email</a>
-            <a href="https://www.facebook.com/share/1G5s9zkw7t/?mibextid=wwXIfr"
-               target="_blank"
-               rel="noopener noreferrer">Facebook ↗</a>
+            <a href="mailto:remietarcayos@gmail.com">Email</a>
+            <a href="tel:+639765811302">Phone</a>
+            <a href="https://t.me/+639765811302" target="_blank" rel="noopener noreferrer">Telegram ↗</a>
+            <a href="https://www.facebook.com/share/1G5s9zkw7t/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">Facebook ↗</a>
         </div>
     </div>
 </footer>
@@ -1453,29 +1372,6 @@ let projects = [
         "featured": true,
         "award": "",
         "folder": true
-    },
-    {
-        "id": "onlyjuan-web",
-        "title": "Only Juan — Freelance Marketplace",
-        "category": "Web Application",
-        "filter": "web",
-        "cardTitle": "Only Juan — Freelance Marketplace",
-        "cardDescription": "A PHP and MySQL web application concept connecting Filipino freelancers with clients. Currently in development.",
-        "cardLabel": "In Development",
-        "year": "In Development",
-        "visualClass": "visual-web",
-        "visualSymbol": "ONLY<br>JUAN",
-        "visualSubtitle": "A freelance marketplace concept",
-        "description": "Only Juan is a web-based freelance marketplace being developed to connect Filipino freelancers and clients. The system includes separate client, freelancer, and administrator roles, freelancer application review, profile and portfolio management, and paid profile-publicity features.",
-        "role": "Web Developer",
-        "tools": "PHP, HTML, CSS, JavaScript, MySQL, XAMPP",
-        "goal": "Build a platform where Filipino freelancers can present their work and connect with potential clients.",
-        "process": "Developing the system with PHP and MySQL, including account roles, verification workflows, freelancer profiles, portfolio features, and administrative controls.",
-        "result": "An active web application project under development and testing in a local XAMPP environment.",
-        "media": "",
-        "link": "",
-        "featured": true,
-        "award": ""
     },
     {
         "id": "ocean",
