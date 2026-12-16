@@ -5,9 +5,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Remie T. Arcayos | Animator & Multimedia Artist</title>
+<title>Remie T. Arcayos | Multimedia Artist, Graphic Designer & Animator</title>
 
-<meta name="description" content="Portfolio of Remie T. Arcayos, 2D/3D Animator, Motion Designer and Graphic Artist specializing in animation, visual storytelling and creative design.">
+<meta name="description" content="Portfolio of Remie T. Arcayos, an Entertainment Multimedia Computing student and multimedia artist working across graphic design, illustration, animation, and visual storytelling.">
 
 <meta name="theme-color" content="#0a0a0a">
 
@@ -307,41 +307,6 @@ img, iframe {
     letter-spacing: 1.5px;
 }
 
-/* SHOWREEL */
-
-.showreel {
-    background: #101010;
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-}
-
-.video-frame {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    background: #171717;
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    overflow: hidden;
-    margin-top: 42px;
-}
-
-.video-frame iframe {
-    width: 100%;
-    height: 100%;
-    border: 0;
-}
-
-.showreel-caption {
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 18px;
-    color: var(--muted);
-    font-size: .78rem;
-}
-
 /* PROJECTS */
 
 .work-header {
@@ -409,6 +374,19 @@ img, iframe {
     border: 1px solid rgba(255,255,255,.09);
 }
 
+.project-cover-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: inherit;
+    object-fit: cover;
+    object-position: center;
+    transition: transform .45s ease;
+}
+.project-card:hover .project-cover-image {
+    transform: scale(1.035);
+}
+
 .visual-through {
     background:
         radial-gradient(ellipse at 50% 110%, #bf8554 0%, transparent 48%),
@@ -425,6 +403,22 @@ img, iframe {
     background:
         radial-gradient(circle at 75% 20%, #f4d38b, transparent 28%),
         linear-gradient(135deg, #33261b, #a56837 55%, #17120e);
+}
+
+
+.project-modal-placeholder {
+    width: 100%;
+    height: 100%;
+    min-height: 220px;
+    display: grid;
+    place-items: center;
+    padding: 30px;
+    color: var(--accent);
+    font-family: var(--display);
+    font-size: clamp(2rem, 6vw, 4rem);
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: -2px;
 }
 
 .visual-ocean {
@@ -982,6 +976,25 @@ footer {
         align-items: flex-start;
     }
 }
+
+/* PORTFOLIO CONTENT SECTIONS */
+.info-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:42px}
+.info-panel{background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:25px}
+.info-panel h3{font-family:var(--display);font-size:1.2rem;margin-bottom:15px;line-height:1.35}
+.info-panel ul{list-style:none;display:grid;gap:9px;color:#c7c7c1;font-size:.86rem}
+.info-panel li::before{content:"— ";color:var(--accent)}
+.info-panel p{color:var(--muted);font-size:.87rem;line-height:1.8}
+.panel-note{margin-top:16px;font-size:.75rem!important}
+.item-kicker{display:block;color:var(--accent);font-size:.7rem;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;margin-bottom:10px}
+.experience-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.education-panel strong{color:var(--text);font-weight:600}
+.awards-list{margin-top:42px;border-top:1px solid var(--line)}
+.award-row{display:grid;grid-template-columns:90px 1fr;gap:20px;padding:23px 4px;border-bottom:1px solid var(--line)}
+.award-year{color:var(--accent);font-family:var(--display);font-size:.9rem;font-weight:700}
+.award-row h3{font-family:var(--display);font-size:1.1rem;margin-bottom:5px}
+.award-row p{color:var(--muted);font-size:.86rem;line-height:1.7}
+@media(max-width:800px){.info-grid,.experience-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.info-grid,.experience-grid{grid-template-columns:1fr}.award-row{grid-template-columns:58px 1fr;gap:12px}.info-panel{padding:21px}}
 </style>
 </head>
 
@@ -998,10 +1011,12 @@ footer {
 
         <nav class="nav-links" id="navLinks">
             <a href="#home">Home</a>
-            <a href="#showreel">Showreel</a>
-            <a href="#work">Selected Work</a>
+            <a href="#work">Work</a>
             <a href="#about">About</a>
-            <a href="#contact" class="nav-contact">Let's Talk ↗</a>
+            <a href="#skills">Skills & Services</a>
+            <a href="#experience">Experience</a>
+            <a href="#achievements">Achievements</a>
+            <a href="#contact" class="nav-contact">Contact ↗</a>
         </nav>
     </div>
 </header>
@@ -1015,7 +1030,7 @@ footer {
 
             <div class="availability">
                 <span class="availability-dot"></span>
-                Available for Freelance & Studio Roles
+                Open to Freelance, Internship & Creative Opportunities
             </div>
 
             <h1>
@@ -1024,66 +1039,30 @@ footer {
             </h1>
 
             <div class="hero-role">
-                2D/3D Animator, Motion Designer & Graphic Artist
+                Multimedia Artist · Graphic Designer · 2D & 3D Animator
             </div>
 
             <p class="hero-description">
-                I'm a multimedia artist specializing in animation,
-                motion design, and visual communication. I turn creative
-                ideas into engaging visual experiences through thoughtful
-                design, storytelling, and digital production.
+                I'm an Entertainment Multimedia Computing student majoring in Animation at the State University of Northern Negros. My work brings together graphic design, digital illustration, 2D and 3D animation, and multimedia storytelling. I enjoy turning ideas into clear, engaging visuals—from identity and layout design to animated and video-based projects.
             </p>
 
             <div class="hero-actions">
-                <a href="#showreel" class="btn btn-primary">
-                    Watch Showreel <span>↗</span>
+                <a href="#work" class="btn btn-primary">
+                    Explore My Work <span>↓</span>
                 </a>
 
-                <a href="#work" class="btn btn-outline">
-                    Explore Work <span>↓</span>
+                <a href="#contact" class="btn btn-outline">
+                    Get in Touch <span>↗</span>
                 </a>
             </div>
 
         </div>
 
         <div class="hero-bottom">
-            <span>Multimedia Artist & Animator</span>
-            <span>Based in the Philippines</span>
+            <span>Multimedia Creative</span>
+            <span>Based in Cadiz City, Negros Occidental</span>
             <span>Visuals with Purpose.</span>
         </div>
-    </div>
-</section>
-
-<!-- SHOWREEL -->
-<section class="section showreel" id="showreel">
-    <div class="container reveal">
-
-        <div class="section-label">01 / Showreel</div>
-
-        <h2 class="section-heading">
-            A glimpse into<br>my creative world.
-        </h2>
-
-        <p class="section-description">
-            A collection of my creative work, exploring animation,
-            design, and visual storytelling.
-        </p>
-
-        <div class="video-frame">
-            <iframe
-                src="https://drive.google.com/file/d/1Lm5s4m301ujfIZyE3UgqX1rVQInNna5S/preview"
-                title="Remie T. Arcayos Creative Showreel"
-                allow="autoplay; fullscreen"
-                allowfullscreen
-                loading="lazy">
-            </iframe>
-        </div>
-
-        <div class="showreel-caption">
-            <span>CREATIVE SHOWREEL</span>
-            <span>Animation · Design · Visual Storytelling</span>
-        </div>
-
     </div>
 </section>
 
@@ -1096,8 +1075,7 @@ footer {
                 <div class="section-label">02 / Selected Work</div>
                 <h2 class="section-heading">Things I've<br>created.</h2>
                 <p class="section-description">
-                    A selection of projects that represent my creative
-                    approach, technical skills, and visual storytelling.
+                    A selection of academic and personal creative projects across animation, graphic design, and multimedia production. Open a project to see my role, process, tools, and original work.
                 </p>
             </div>
 
@@ -1127,22 +1105,15 @@ footer {
 
             <div class="about-copy">
                 <p>
-                    I'm Remie T. Arcayos, a multimedia artist and
-                    Bachelor of Science in Entertainment and Multimedia
-                    Computing graduate, majoring in Animation.
+                    I'm Remie T. Arcayos, a multimedia artist, graphic designer, and animator based in Cadiz City, Negros Occidental. I'm currently pursuing a Bachelor of Science in Entertainment Multimedia Computing, majoring in Animation, at the State University of Northern Negros.
                 </p>
 
                 <p>
-                    My creative work combines animation, graphic design,
-                    and digital production to create meaningful and
-                    engaging visual experiences.
+                    My creative practice includes graphic and layout design, logo and T-shirt design, digital illustration, 2D and 3D animation, stop motion, game design, and video, music, and image editing. I build my experience through school projects, creative competitions, and student-organization work.
                 </p>
 
                 <p>
-                    From developing animated stories to designing
-                    brand identities, I enjoy exploring different
-                    creative approaches and continuously improving
-                    my skills as a digital artist.
+                    I value clear communication, thoughtful design choices, and attention to detail. I aim to make work that is not only visually engaging but also communicates its message and purpose.
                 </p>
             </div>
 
@@ -1160,17 +1131,59 @@ footer {
                 <span class="tool">Blender 3D</span>
                 <span class="tool">Adobe Illustrator</span>
                 <span class="tool">ibisPaint</span>
-                <span class="tool">Adobe After Effects</span>
-                <span class="tool">Adobe Premiere Pro</span>
                 <span class="tool">Adobe Photoshop</span>
+                <span class="tool">Adobe XD</span>
+                <span class="tool">Figma</span>
             </div>
 
             <p class="toolkit-note">
-                Tools I use to bring concepts, illustrations,
-                animations, and visual stories to life.
+                Software I have used in academic and personal creative work. My skills continue to develop through practice and projects.
             </p>
         </div>
 
+    </div>
+</section>
+
+
+<!-- SKILLS AND SERVICES -->
+<section class="section" id="skills">
+    <div class="container">
+        <div class="section-label">04 / Skills & Services</div>
+        <h2 class="section-heading">What I can<br>create.</h2>
+        <p class="section-description">Creative services and skills I can bring to personal, academic, and client projects.</p>
+        <div class="info-grid">
+            <article class="info-panel"><h3>Creative Skills</h3><ul><li>Graphic Design & Layout</li><li>Digital Illustration</li><li>2D & 3D Animation</li><li>3D Modeling</li><li>Logo & Brand Identity</li><li>Storyboarding & Visual Storytelling</li><li>Stop Motion</li><li>Game Design</li><li>Video, Music & Image Editing</li><li>Infographics & Promotional Design</li></ul></article>
+            <article class="info-panel"><h3>Services</h3><ul><li>Logo and Brand Identity Design</li><li>Graphic and Promotional Materials</li><li>Layout and Publication Design</li><li>T-shirt Design</li><li>Digital Illustration</li><li>2D/3D Animation</li><li>3D Modeling and Creative Assets</li><li>Storyboards and Visual Concepts</li><li>Stop-Motion and Multimedia Editing</li><li>Basic Game Design Concepts</li></ul></article>
+            <article class="info-panel"><h3>Creative Toolkit</h3><ul><li>Adobe Illustrator</li><li>Adobe Photoshop</li><li>Adobe Animate</li><li>Blender</li><li>ibisPaint</li><li>Adobe XD</li><li>Figma</li><li>CapCut</li><li>Canva</li></ul><p class="panel-note">Tools listed are those used or explored in creative and academic work; proficiency varies by tool.</p></article>
+        </div>
+    </div>
+</section>
+
+<!-- EXPERIENCE AND EDUCATION -->
+<section class="section about" id="experience">
+    <div class="container">
+        <div class="section-label">05 / Experience & Education</div>
+        <h2 class="section-heading">Learning through<br>creative work.</h2>
+        <div class="info-grid experience-grid">
+            <article class="info-panel"><span class="item-kicker">2022</span><h3>Graphic Artist — TOLINTINE STAR</h3><p>Contributed graphic-art work for the TOLINTINE STAR publication at UNO-R College, Bacolod.</p></article>
+            <article class="info-panel"><span class="item-kicker">2023–2027 · Student Organization Leadership</span><h3>AMAYA Leadership & Creative Service</h3><p>Association of Multimedia and Young Animators (AMAYA), SUNN.</p><ul><li>Layout Artist & Public Relations Officer — AY 2023–2024</li><li>President — AY 2024–2025</li><li>Vice President — AY 2025–2026</li><li>Student Adviser — AY 2026–2027</li></ul></article>
+            <article class="info-panel"><span class="item-kicker">Community Leadership</span><h3>SK Kagawad</h3><p>Serves in a youth-leadership role at the barangay level.</p></article>
+            <article class="info-panel education-panel"><span class="item-kicker">Undergraduate</span><h3>State University of Northern Negros</h3><p>Bachelor of Science in Entertainment Multimedia Computing<br>Major in Animation<br><strong>Currently pursuing the degree.</strong></p></article>
+        </div>
+    </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section class="section" id="achievements">
+    <div class="container">
+        <div class="section-label">06 / Achievements & Recognition</div>
+        <h2 class="section-heading">Work recognized<br>through creativity.</h2>
+        <div class="awards-list">
+            <article class="award-row"><span class="award-year">2025</span><div><h3>Champion — Infographics Making Contest</h3><p>Philippine Statistics Authority (PSA) Negros Occidental, 36th National Statistics Month. SDG- and data-themed infographic competition.</p></div></article>
+            <article class="award-row"><span class="award-year">2024</span><div><h3>Best Film Poster</h3><p>Sine Negrense, Bacolod.</p></div></article>
+            <article class="award-row"><span class="award-year">2026</span><div><h3>Top 16 Most Creative Artist</h3><p>UN SDSN Philippines Digital Art Competition.</p></div></article>
+            <article class="award-row"><span class="award-year">Top 30</span><div><h3>UN SDSN Philippines Digital Art Competition</h3><p>Recognized among the Top 30 entries in a digital art competition organized by the UN Sustainable Development Solutions Network Philippines.</p></div></article>
+        </div>
     </div>
 </section>
 
@@ -1178,7 +1191,7 @@ footer {
 <section class="contact" id="contact">
     <div class="container reveal">
 
-        <div class="section-label">04 / Get in Touch</div>
+        <div class="section-label">07 / Get in Touch</div>
 
         <h2 class="section-heading">
             Have an idea?<br>
@@ -1191,17 +1204,11 @@ footer {
         </p>
 
         <div class="contact-actions">
-            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=remietarcayos@gmail.com" target="_blank" rel="noopener noreferrer"
-               class="btn btn-primary">
-                Let's Talk <span>↗</span>
-            </a>
-
-            <a href="https://www.facebook.com/share/1G5s9zkw7t/?mibextid=wwXIfr"
-               target="_blank"
-               rel="noopener noreferrer"
-               class="btn btn-outline">
-                Facebook <span>↗</span>
-            </a>
+            <a href="mailto:remietarcayos@gmail.com" class="btn btn-primary">Email Me <span>↗</span></a>
+            <a href="tel:+639765811302" class="btn btn-outline">Call: +63 976 581 1302</a>
+            <a href="https://t.me/+639765811302" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Telegram <span>↗</span></a>
+            <a href="https://discord.com/invite/Cav5ADuf" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Discord <span>↗</span></a>
+            <a href="https://www.facebook.com/share/1G5s9zkw7t/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Facebook <span>↗</span></a>
         </div>
 
     </div>
@@ -1219,10 +1226,11 @@ footer {
         </p>
 
         <div class="footer-social">
-            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=remietarcayos@gmail.com" target="_blank" rel="noopener noreferrer">Email</a>
-            <a href="https://www.facebook.com/share/1G5s9zkw7t/?mibextid=wwXIfr"
-               target="_blank"
-               rel="noopener noreferrer">Facebook ↗</a>
+            <a href="mailto:remietarcayos@gmail.com">Email</a>
+            <a href="tel:+639765811302">Phone</a>
+            <a href="https://t.me/+639765811302" target="_blank" rel="noopener noreferrer">Telegram ↗</a>
+            <a href="https://discord.com/invite/Cav5ADuf" target="_blank" rel="noopener noreferrer">Discord ↗</a>
+            <a href="https://www.facebook.com/share/1G5s9zkw7t/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">Facebook ↗</a>
         </div>
     </div>
 </footer>
@@ -1296,6 +1304,7 @@ footer {
 let projects = [
     {
         "id": "through",
+        "image": "assets/projects/Through.png",
         "title": "Through",
         "category": "2D Animation",
         "filter": "animation",
@@ -1319,6 +1328,7 @@ let projects = [
     },
     {
         "id": "seed",
+        "image": "assets/projects/Tomato%20Seed.png",
         "title": "Seed to Shelf",
         "category": "3D Animation",
         "filter": "animation",
@@ -1330,10 +1340,10 @@ let projects = [
         "visualSymbol": "SEED<br>TO SHELF",
         "visualSubtitle": "From growth to production",
         "description": "An educational 3D documentary film illustrating the complete lifecycle of tomato production, from seed germination and plant ripening to harvesting and tomato juice manufacturing.",
-        "role": "3D Artist & Animator",
-        "tools": "Blender 3D",
+        "role": "Director, Editor, Scriptwriter & Storyboard Artist; shared 3D modeling and animation",
+        "tools": "Blender, CapCut, Canva",
         "goal": "Explain the tomato production process through engaging 3D visual storytelling.",
-        "process": "Created 3D models, environments, materials, animations, and visual sequences using Blender.",
+        "process": "Directed and edited the project, developed the script and storyboard, and collaborated with Alison De Guzman on 3D modeling and animation using Blender. CapCut and Canva were used in the post-production workflow.",
         "result": "Produced an educational 3D documentary that transforms an agricultural process into an engaging multimedia experience.",
         "media": "https://drive.google.com/file/d/1bjdugr9Iomx0smetEqajsT3u_iHS6X_s/preview",
         "link": "https://drive.google.com/file/d/1bjdugr9Iomx0smetEqajsT3u_iHS6X_s/view?usp=sharing",
@@ -1342,22 +1352,23 @@ let projects = [
     },
     {
         "id": "juan",
-        "title": "Only Juan — Logo Design",
+        "image": "assets/projects/Juan.jpg",
+        "title": "Papel ni Juan — Brand Identity",
         "category": "Graphic Design",
         "filter": "graphic",
-        "cardTitle": "Only Juan — Logo Design",
-        "cardDescription": "A visual identity for a freelance platform dedicated to Filipino artists and creatives.",
+        "cardTitle": "Papel ni Juan — Brand Identity",
+        "cardDescription": "A visual identity presentation with a paper-recycling theme.",
         "cardLabel": "Brand Identity",
         "year": "Brand Identity",
         "visualClass": "visual-juan",
         "visualSymbol": "JUAN.",
         "visualSubtitle": "Brand identity & visual design",
-        "description": "Official brand identity for Only Juan, a web-based freelance platform built exclusively for Filipino artists and creatives. The presentation contains 23 images showcasing the visual identity.",
+        "description": "A brand identity presentation titled Papel ni Juan, with a smart-recycling theme shown in the original artwork.",
         "role": "Brand Identity Designer",
         "tools": "Adobe Illustrator",
-        "goal": "Establish a recognizable and meaningful visual identity for a platform supporting Filipino freelancers and creatives.",
-        "process": "Developed the logo concept, visual direction, typography, and brand presentation.",
-        "result": "Created a cohesive brand identity representing Filipino creativity and digital freelancing.",
+        "goal": "Create a recognizable visual identity for the Papel ni Juan concept.",
+        "process": "Explored the logo and visual direction and assembled the identity presentation.",
+        "result": "Produced a visual identity presentation centered on the Papel ni Juan concept.",
         "media": "https://drive.google.com/embeddedfolderview?id=12BYszbCnmyIJ2ovZTrsC-TJGqvu2ga72#grid",
         "link": "https://drive.google.com/drive/folders/12BYszbCnmyIJ2ovZTrsC-TJGqvu2ga72?usp=sharing",
         "featured": true,
@@ -1366,26 +1377,27 @@ let projects = [
     },
     {
         "id": "ocean",
+        "image": "assets/projects/KARAGATAN.png",
         "title": "Ang Karagatan ay Alagaan",
         "category": "Graphic Design",
         "filter": "graphic",
         "cardTitle": "Ang Karagatan ay Alagaan",
         "cardDescription": "An environmental artwork promoting marine conservation and awareness.",
-        "cardLabel": "2026",
-        "year": "2026",
+        "cardLabel": "Environmental Artwork",
+        "year": "Environmental Artwork",
         "visualClass": "visual-ocean",
         "visualSymbol": "OCEAN.",
         "visualSubtitle": "Art for marine conservation",
-        "description": "An award-winning artwork advocating marine conservation and environmental awareness. Recognized as the Grand Champion of the Huwaran 2026 Art Competition, organized under the UN Sustainable Development Solutions Network – Youth Philippines.",
+        "description": "A graphic artwork focused on marine conservation and environmental awareness. The original project presentation is available through the linked project file.",
         "role": "Digital Artist",
         "tools": "Adobe Illustrator",
         "goal": "Communicate the importance of protecting marine ecosystems through visual art.",
         "process": "Developed an environmental artwork using digital illustration and graphic design techniques in Adobe Illustrator.",
-        "result": "Earned the Grand Champion recognition at Huwaran 2026.",
+        "result": "Completed an environmental artwork communicating a marine-conservation message through visual design.",
         "media": "https://drive.google.com/file/d/1W3XbJpMypeC9ebU8QS5C4D0kk3z4Bwde/preview",
         "link": "https://drive.google.com/file/d/1W3XbJpMypeC9ebU8QS5C4D0kk3z4Bwde/view?usp=sharing",
         "featured": true,
-        "award": "★ GRAND CHAMPION — HUWARAN 2026"
+        "award": ""
     }
 ];
 const projectsGrid = document.getElementById("projectsGrid");
@@ -1404,10 +1416,13 @@ function renderProjects() {
                  tabindex="0" role="button"
                  aria-label="View ${escapeHTML(project.title)} project details">
             <div class="project-visual ${escapeHTML(project.visualClass || "")}">
+                ${project.image ? `<img class="project-cover-image"
+                     src="${escapeHTML(project.image)}"
+                     alt="${escapeHTML(project.title)} project cover"
+                     loading="lazy"
+                     decoding="async">` : `<div class="visual-symbol">${project.visualSymbol || "PROJECT"}</div><span class="visual-subtitle">${escapeHTML(project.visualSubtitle || "")}</span>`}
                 <span class="project-number">PROJECT ${String(index + 1).padStart(2,"0")}</span>
-                <span class="visual-symbol">${escapeHTML(project.visualSymbol || project.title).replace(/&lt;br\s*\/?&gt;/gi,"<br>")}</span>
-                <span class="visual-subtitle">${escapeHTML(project.visualSubtitle || "")}</span>
-                <span class="project-open">↗</span>
+                <span class="project-open" aria-hidden="true">↗</span>
             </div>
             <div class="project-info">
                 <div class="project-meta">
@@ -1487,25 +1502,29 @@ function openProject(projectKey) {
     document.getElementById("modalAward").textContent =
         project.award || "";
 
-    modalLink.href = project.link;
+    modalLink.href = project.link || "#";
     modalLink.textContent = project.folder
         ? "Open Full Brand Presentation ↗"
         : "View Original Project ↗";
+    modalLink.hidden = !project.link;
 
     modalMedia.classList.toggle("folder-media", !!project.folder);
-
-    // Build media only when the visitor opens the project.
-    // This avoids loading every video on the homepage.
     modalMedia.replaceChildren();
 
-    const iframe = document.createElement("iframe");
-    iframe.src = project.media;
-    iframe.title = project.title + " project media";
-    iframe.loading = "lazy";
-    iframe.allow = "autoplay; fullscreen";
-    iframe.allowFullscreen = true;
-
-    modalMedia.appendChild(iframe);
+    if (project.media) {
+        const iframe = document.createElement("iframe");
+        iframe.src = project.media;
+        iframe.title = project.title + " project media";
+        iframe.loading = "lazy";
+        iframe.allow = "autoplay; fullscreen";
+        iframe.allowFullscreen = true;
+        modalMedia.appendChild(iframe);
+    } else {
+        const placeholder = document.createElement("div");
+        placeholder.className = "project-modal-placeholder";
+        placeholder.textContent = project.title;
+        modalMedia.appendChild(placeholder);
+    }
 
     modal.classList.add("open");
     modal.setAttribute("aria-hidden", "false");
