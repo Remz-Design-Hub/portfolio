@@ -308,32 +308,80 @@ img, iframe {
 }
 
 
-/* HERO PORTRAIT */
-.hero .container{position:relative}
-.hero-content{max-width:690px}
+/* HERO PORTRAIT — side-by-side on desktop, stacked cleanly on mobile */
+.hero .container{
+    position:relative;
+    display:grid;
+    grid-template-columns:minmax(0,1.12fr) minmax(280px,.88fr);
+    column-gap:clamp(24px,4vw,64px);
+    align-items:center;
+}
+.hero-content{
+    max-width:690px;
+    grid-column:1;
+    grid-row:1;
+    min-width:0;
+}
 .hero-portrait{
-    position:absolute;
-    right:0;
-    bottom:-95px;
-    width:min(43%,500px);
-    max-height:720px;
+    position:relative;
+    grid-column:2;
+    grid-row:1;
+    display:block;
+    justify-self:center;
+    align-self:end;
+    width:100%;
+    max-width:500px;
+    max-height:650px;
     height:auto;
     object-fit:contain;
-    object-position:bottom center;
+    object-position:center bottom;
     z-index:1;
     pointer-events:none;
-    -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 78%,transparent 100%);
-    mask-image:linear-gradient(to bottom,#000 0%,#000 78%,transparent 100%);
 }
-.hero-bottom{position:relative;z-index:2}
+.hero-bottom{
+    grid-column:1 / -1;
+    position:relative;
+    z-index:2;
+}
 @media(max-width:800px){
-    .hero-portrait{width:min(48%,360px);right:-18px;bottom:-45px;opacity:.32}
-    .hero-content{max-width:100%}
+    .hero .container{
+        grid-template-columns:minmax(0,1fr);
+        row-gap:24px;
+    }
+    .hero-content{
+        grid-column:1;
+        grid-row:1;
+        max-width:100%;
+    }
+    .hero-portrait{
+        grid-column:1;
+        grid-row:2;
+        width:min(78%,380px);
+        max-height:460px;
+        justify-self:center;
+        align-self:center;
+    }
+    .hero-bottom{
+        grid-column:1;
+        grid-row:3;
+        margin-top:35px;
+    }
 }
 @media(max-width:600px){
-    .hero-portrait{width:58%;right:-28px;bottom:-30px;opacity:.2}
-    .hero-content{position:relative;z-index:2}
-    .hero-actions{max-width:330px}
+    .hero{
+        padding-top:140px;
+    }
+    .hero h1{
+        font-size:clamp(3.2rem,15vw,5rem);
+        letter-spacing:-3px;
+    }
+    .hero-portrait{
+        width:min(88%,340px);
+        max-height:400px;
+    }
+    .hero-actions{
+        max-width:100%;
+    }
 }
 
 /* PROJECTS */
