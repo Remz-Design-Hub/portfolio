@@ -814,6 +814,17 @@ footer {
     text-decoration: underline;
 }
 
+/* PROJECT PROCESS GALLERY */
+.modal-gallery{margin-top:30px}
+.modal-gallery-heading{font-family:var(--display);font-size:1.25rem;margin-bottom:18px}
+.gallery-group{margin-top:24px}
+.gallery-group h4{font-family:var(--display);font-size:1rem;margin-bottom:12px;color:#eee}
+.gallery-images{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.gallery-image-link{display:block;min-width:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#0b0b0b}
+.gallery-image-link img{display:block;width:100%;height:auto;max-height:520px;object-fit:contain;background:#0b0b0b}
+.gallery-image-caption{display:block;padding:9px 12px;color:var(--muted);font-size:.76rem}
+@media(max-width:600px){.gallery-images{grid-template-columns:1fr}.gallery-image-link img{max-height:none}}
+ 
 /* SCROLL REVEAL */
 
 .reveal {
@@ -1263,6 +1274,11 @@ footer {
 
             <p class="modal-description" id="modalDescription"></p>
 
+            <section class="modal-gallery" id="modalGallery" hidden aria-label="Project development artwork">
+                <h3 class="modal-gallery-heading">Behind the Scenes</h3>
+                <div id="modalGalleryGroups"></div>
+            </section>
+
             <div id="modalAward"></div>
 
             <div class="modal-meta">
@@ -1327,6 +1343,12 @@ let projects = [
         "goal": "Communicate the importance of perseverance through a relatable animated story.",
         "process": "Developed the illustrations, characters, and animation using Adobe Animate and ibisPaint.",
         "result": "Produced a 2D animated short that communicates resilience through visual storytelling.",
+        "gallery": [
+            {"title":"Character Turnarounds","images":[{"label":"Character Turnarounds","id":"14J76VjBR0EaMy59mHdm127oDgIUPkcA8"}]},
+            {"title":"Facial Expressions","images":[{"label":"Facial Expressions","id":"14LTV3DS4_XqlWKJIoJCQQSgdvTX61Cop"}]},
+            {"title":"Dynamic Poses","images":[{"label":"Dynamic Poses","id":"149S56CYb6i_uci1jJrPpwJNKrbK97iB-"}]},
+            {"title":"Visemes","images":[{"label":"Visemes","id":"1H8wuTg5-HBmtbvVlrDaRxDX6Q9D1beFZ"}]}
+        ],
         "media": "https://drive.google.com/file/d/1mDzKFhfn_1OZlf9LC_ct2bEab5CNRtV5/preview",
         "link": "https://drive.google.com/file/d/1mDzKFhfn_1OZlf9LC_ct2bEab5CNRtV5/view?usp=drive_link",
         "featured": true,
@@ -1351,6 +1373,18 @@ let projects = [
         "goal": "Explain the tomato production process through engaging 3D visual storytelling.",
         "process": "Directed and edited the project, developed the script and storyboard, and collaborated with Alison De Guzman on 3D modeling and animation using Blender. CapCut and Canva were used in the post-production workflow.",
         "result": "Produced an educational 3D documentary that transforms an agricultural process into an engaging multimedia experience.",
+        "gallery": [
+            {"title":"Advertisement","images":[{"label":"Advertisement","id":"12GNC7IFfokVq6qwluX5RsiYbCDtlFg3j"}]},
+            {"title":"Soda Layout","images":[{"label":"Soda Layout","id":"1mVArpK1Lpu_a3Dh5tsbLBuVrYpJRXHaL"}]},
+            {"title":"Simple Character Design","images":[{"label":"Simple Character Design","id":"1TJkSwcLK9Yol3jJPAm5zGzV3wb77Ov6d"}]},
+            {"title":"Storyboard","images":[
+                {"label":"Storyboard 1","id":"1sPNvAZGIy_pjxD4QxCohLg1rdZaX4PgJ"},
+                {"label":"Storyboard 2","id":"1BykvxnOd2sA6PKxWqB2ECMq_A57Fk18Y"},
+                {"label":"Storyboard 3","id":"1Vpr5aeT_g8hkLIQI9Fy2MDxE2KT_2NcT"},
+                {"label":"Storyboard 4","id":"1Bu-eO22SfzcrA_PDDUzg8tLDqsxytMXp"},
+                {"label":"Storyboard 5","id":"1zhHQJtspHtoRZ_nAWu-35MhYspDgFe17"}
+            ]}
+        ],
         "media": "https://drive.google.com/file/d/1bjdugr9Iomx0smetEqajsT3u_iHS6X_s/preview",
         "link": "https://drive.google.com/file/d/1bjdugr9Iomx0smetEqajsT3u_iHS6X_s/view?usp=sharing",
         "featured": true,
@@ -1499,6 +1533,52 @@ function openProject(projectKey) {
     document.getElementById("modalCategory").textContent = project.category;
     document.getElementById("modalTitle").textContent = project.title;
     document.getElementById("modalDescription").textContent = project.description;
+
+    const gallery = document.getElementById("modalGallery");
+    const galleryGroups = document.getElementById("modalGalleryGroups");
+    galleryGroups.replaceChildren();
+    gallery.hidden = !Array.isArray(project.gallery) || project.gallery.length === 0;
+
+    if (!gallery.hidden) {
+        project.gallery.forEach(group => {
+            const section = document.createElement("section");
+            section.className = "gallery-group";
+
+            const heading = document.createElement("h4");
+            heading.textContent = group.title;
+            section.appendChild(heading);
+
+            const images = document.createElement("div");
+            images.className = "gallery-images";
+
+            (group.images || []).forEach(item => {
+                const fileUrl = "https://drive.google.com/uc?export=view&id=" + encodeURIComponent(item.id);
+                const previewUrl = "https://drive.google.com/file/d/" + encodeURIComponent(item.id) + "/view";
+                const link = document.createElement("a");
+                link.className = "gallery-image-link";
+                link.href = previewUrl;
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+                link.setAttribute("aria-label", "Open " + item.label);
+
+                const image = document.createElement("img");
+                image.src = fileUrl;
+                image.alt = item.label;
+                image.loading = "lazy";
+                image.decoding = "async";
+
+                const caption = document.createElement("span");
+                caption.className = "gallery-image-caption";
+                caption.textContent = item.label;
+
+                link.append(image, caption);
+                images.appendChild(link);
+            });
+
+            section.appendChild(images);
+            galleryGroups.appendChild(section);
+        });
+    }
     document.getElementById("modalRole").textContent = project.role;
     document.getElementById("modalTools").textContent = project.tools;
     document.getElementById("modalGoal").textContent = project.goal;
