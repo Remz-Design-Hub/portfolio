@@ -819,7 +819,7 @@ footer {
 .modal-gallery-heading{font-family:var(--display);font-size:1.25rem;margin-bottom:18px}
 .gallery-group{margin-top:24px}
 .gallery-group h4{font-family:var(--display);font-size:1rem;margin-bottom:12px;color:#eee}
-.gallery-images{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.gallery-images{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.gallery-images.vertical-sequence{grid-template-columns:1fr;gap:20px}.gallery-images.vertical-sequence .gallery-image-link{width:100%}.gallery-images.vertical-sequence img{width:100%;max-height:none}
 .gallery-image-link{display:block;min-width:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#0b0b0b}
 .gallery-image-link img{display:block;width:100%;height:auto;max-height:520px;object-fit:contain;background:#0b0b0b}
 .gallery-image-caption{display:block;padding:9px 12px;color:var(--muted);font-size:.76rem}
@@ -1549,10 +1549,12 @@ function openProject(projectKey) {
             section.appendChild(heading);
 
             const images = document.createElement("div");
-            images.className = "gallery-images";
+            images.className = "gallery-images" + (group.title === "Storyboard" ? " vertical-sequence" : "");
 
             (group.images || []).forEach(item => {
-                const fileUrl = "https://drive.google.com/uc?export=view&id=" + encodeURIComponent(item.id);
+                // Use Drive's thumbnail endpoint so the artwork is visible inside the portfolio.
+                // The surrounding link still opens the original file for a larger view.
+                const fileUrl = "https://drive.google.com/thumbnail?id=" + encodeURIComponent(item.id) + "&sz=w1600";
                 const previewUrl = "https://drive.google.com/file/d/" + encodeURIComponent(item.id) + "/view";
                 const link = document.createElement("a");
                 link.className = "gallery-image-link";
@@ -1566,6 +1568,7 @@ function openProject(projectKey) {
                 image.alt = item.label;
                 image.loading = "lazy";
                 image.decoding = "async";
+                image.referrerPolicy = "no-referrer";
 
                 const caption = document.createElement("span");
                 caption.className = "gallery-image-caption";
