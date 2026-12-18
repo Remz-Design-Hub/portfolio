@@ -307,6 +307,35 @@ img, iframe {
     letter-spacing: 1.5px;
 }
 
+
+/* HERO PORTRAIT */
+.hero .container{position:relative}
+.hero-content{max-width:690px}
+.hero-portrait{
+    position:absolute;
+    right:0;
+    bottom:-95px;
+    width:min(43%,500px);
+    max-height:720px;
+    height:auto;
+    object-fit:contain;
+    object-position:bottom center;
+    z-index:1;
+    pointer-events:none;
+    -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 78%,transparent 100%);
+    mask-image:linear-gradient(to bottom,#000 0%,#000 78%,transparent 100%);
+}
+.hero-bottom{position:relative;z-index:2}
+@media(max-width:800px){
+    .hero-portrait{width:min(48%,360px);right:-18px;bottom:-45px;opacity:.32}
+    .hero-content{max-width:100%}
+}
+@media(max-width:600px){
+    .hero-portrait{width:58%;right:-28px;bottom:-30px;opacity:.2}
+    .hero-content{position:relative;z-index:2}
+    .hero-actions{max-width:330px}
+}
+
 /* PROJECTS */
 
 .work-header {
@@ -1065,9 +1094,17 @@ footer {
                 <a href="#contact" class="btn btn-outline">
                     Get in Touch <span>↗</span>
                 </a>
+                <a href="assets/Remie_T_Arcayos_Resume.pdf" class="btn btn-outline" target="_blank" rel="noopener noreferrer">
+                    View Resume <span>↗</span>
+                </a>
+                <a href="assets/Remie_T_Arcayos_Resume.pdf" class="btn btn-outline" download="Remie_T_Arcayos_Resume.pdf">
+                    Download Resume <span>↓</span>
+                </a>
             </div>
 
         </div>
+
+        <img class="hero-portrait" src="assets/remie-portrait.webp" alt="Portrait of Remie T. Arcayos" fetchpriority="high" decoding="async">
 
         <div class="hero-bottom">
             <span>Multimedia Creative</span>
