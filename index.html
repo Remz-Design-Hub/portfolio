@@ -931,6 +931,9 @@ footer {
 .juan-image-sequence a{display:block;width:100%;margin:0;padding:0;border:0;border-radius:0;line-height:0;overflow:hidden}
 .juan-image-sequence img{display:block;width:100%;height:auto;margin:0;padding:0;border:0;border-radius:0;object-fit:contain}
 .gallery-images{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.gallery-images.vertical-sequence{grid-template-columns:1fr;gap:20px}.gallery-images.vertical-sequence .gallery-image-link{width:100%}.gallery-images.vertical-sequence img{width:100%;max-height:none}
+.gallery-images.seamless-sequence{gap:0}
+.gallery-images.seamless-sequence .gallery-image-link{border:0;border-radius:0;background:transparent;line-height:0}
+.gallery-images.seamless-sequence img{display:block;width:100%;height:auto;max-height:none;margin:0;padding:0;border:0;border-radius:0}
 .gallery-image-link{display:block;min-width:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#0b0b0b}
 .gallery-image-link img{display:block;width:100%;height:auto;max-height:520px;object-fit:contain;background:#0b0b0b}
 .gallery-image-caption{display:block;padding:9px 12px;color:var(--muted);font-size:.76rem}
@@ -1492,14 +1495,20 @@ let projects = [
         "goal": "Explain the tomato production process through engaging 3D visual storytelling.",
         "process": "Directed and edited the project, developed the script and storyboard, and collaborated with Alison De Guzman on 3D modeling and animation using Blender. CapCut and Canva were used in the post-production workflow.",
         "result": "Produced an educational 3D documentary that transforms an agricultural process into an engaging multimedia experience.",
-        "imageSequence": [
-            {"label":"Storyboard 1","id":"1sPNvAZGIy_pjxD4QxCohLg1rdZaX4PgJ"},
-            {"label":"Storyboard 2","id":"1BykvxnOd2sA6PKxWqB2ECMq_A57Fk18Y"},
-            {"label":"Storyboard 3","id":"1Vpr5aeT_g8hkLIQI9Fy2MDxE2KT_2NcT"},
-            {"label":"Storyboard 4","id":"1Bu-eO22SfzcrA_PDDUzg8tLDqsxytMXp"},
-            {"label":"Storyboard 5","id":"1zhHQJtspHtoRZ_nAWu-35MhYspDgFe17"}
+        "gallery": [
+            {"title":"Advertisement","images":[{"label":"Advertisement","id":"12GNC7IFfokVq6qwluX5RsiYbCDtlFg3j"}]},
+            {"title":"Soda Layout","images":[{"label":"Soda Layout","id":"1mVArpK1Lpu_a3Dh5tsbLBuVrYpJRXHaL"}]},
+            {"title":"Simple Character Design","images":[{"label":"Simple Character Design","id":"1TJkSwcLK9Yol3jJPAm5zGzV3wb77Ov6d"}]},
+            {"title":"Storyboard","images":[
+                {"label":"Storyboard 1","id":"1sPNvAZGIy_pjxD4QxCohLg1rdZaX4PgJ"},
+                {"label":"Storyboard 2","id":"1BykvxnOd2sA6PKxWqB2ECMq_A57Fk18Y"},
+                {"label":"Storyboard 3","id":"1Vpr5aeT_g8hkLIQI9Fy2MDxE2KT_2NcT"},
+                {"label":"Storyboard 4","id":"1Bu-eO22SfzcrA_PDDUzg8tLDqsxytMXp"},
+                {"label":"Storyboard 5","id":"1zhHQJtspHtoRZ_nAWu-35MhYspDgFe17"}
+            ]}
         ],
-        "link": "https://drive.google.com/file/d/1sPNvAZGIy_pjxD4QxCohLg1rdZaX4PgJ/view?usp=sharing",
+        "media": "https://drive.google.com/file/d/1bjdugr9Iomx0smetEqajsT3u_iHS6X_s/preview",
+        "link": "https://drive.google.com/file/d/1bjdugr9Iomx0smetEqajsT3u_iHS6X_s/view?usp=sharing",
         "featured": true,
         "award": ""
     },
@@ -1665,7 +1674,8 @@ function openProject(projectKey) {
             section.appendChild(heading);
 
             const images = document.createElement("div");
-            images.className = "gallery-images" + (group.title === "Storyboard" ? " vertical-sequence" : "");
+            const isStoryboardSequence = group.title === "Storyboard";
+            images.className = "gallery-images" + (isStoryboardSequence ? " vertical-sequence seamless-sequence" : "");
 
             (group.images || []).forEach(item => {
                 // Use Drive's thumbnail endpoint so the artwork is visible inside the portfolio.
@@ -1686,11 +1696,14 @@ function openProject(projectKey) {
                 image.decoding = "async";
                 image.referrerPolicy = "no-referrer";
 
-                const caption = document.createElement("span");
-                caption.className = "gallery-image-caption";
-                caption.textContent = item.label;
-
-                link.append(image, caption);
+                if (group.title !== "Storyboard") {
+                    const caption = document.createElement("span");
+                    caption.className = "gallery-image-caption";
+                    caption.textContent = item.label;
+                    link.append(image, caption);
+                } else {
+                    link.appendChild(image);
+                }
                 images.appendChild(link);
             });
 
