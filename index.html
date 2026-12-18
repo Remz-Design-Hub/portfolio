@@ -799,6 +799,37 @@ footer {
     height: 100%;
     border: 0;
 }
+.modal-media.juan-sequence-media{
+    height:auto;
+    aspect-ratio:auto;
+    background:transparent;
+}
+.modal-media.juan-sequence-media .juan-image-sequence{
+    display:flex;
+    flex-direction:column;
+    gap:0;
+    width:100%;
+    margin:0;
+    padding:0;
+}
+.modal-media.juan-sequence-media .juan-image-sequence a{
+    display:block;
+    width:100%;
+    margin:0;
+    padding:0;
+    border:0;
+    border-radius:0;
+    line-height:0;
+}
+.modal-media.juan-sequence-media .juan-image-sequence img{
+    display:block;
+    width:100%;
+    height:auto;
+    margin:0;
+    padding:0;
+    border:0;
+    border-radius:0;
+}
 
 .modal-media.folder-media {
     aspect-ratio: 16 / 10;
@@ -896,6 +927,9 @@ footer {
 .modal-gallery-heading{font-family:var(--display);font-size:1.25rem;margin-bottom:18px}
 .gallery-group{margin-top:24px}
 .gallery-group h4{font-family:var(--display);font-size:1rem;margin-bottom:12px;color:#eee}
+.juan-image-sequence{display:flex;flex-direction:column;gap:0;width:100%;margin:0;padding:0}
+.juan-image-sequence a{display:block;width:100%;margin:0;padding:0;border:0;border-radius:0;line-height:0;overflow:hidden}
+.juan-image-sequence img{display:block;width:100%;height:auto;margin:0;padding:0;border:0;border-radius:0;object-fit:contain}
 .gallery-images{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.gallery-images.vertical-sequence{grid-template-columns:1fr;gap:20px}.gallery-images.vertical-sequence .gallery-image-link{width:100%}.gallery-images.vertical-sequence img{width:100%;max-height:none}
 .gallery-image-link{display:block;min-width:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#0b0b0b}
 .gallery-image-link img{display:block;width:100%;height:auto;max-height:520px;object-fit:contain;background:#0b0b0b}
@@ -1494,11 +1528,14 @@ let projects = [
         "goal": "Create a recognizable logo for Only Juan.",
         "process": "Developed the logo concept and refined its visual presentation.",
         "result": "Produced the Only Juan logo design.",
-        "media": "https://drive.google.com/embeddedfolderview?id=12BYszbCnmyIJ2ovZTrsC-TJGqvu2ga72#grid",
-        "link": "https://drive.google.com/drive/folders/12BYszbCnmyIJ2ovZTrsC-TJGqvu2ga72?usp=sharing",
+        "imageSequence": [
+            {"label":"Only Juan — Main Design","id":"1WtBLZLxkkUUfmcfKt_Y4xRGc8saA0i1u"},
+            {"label":"Only Juan — Design Detail 2","id":"1tdJwM5dnvjyWLTp0vu_jeF03w-o1Z3km"},
+            {"label":"Only Juan — Design Detail 3","id":"1_yRRFpfrZPWX_nzH2eH_Hhp7XZ7h48lr"}
+        ],
+        "link": "https://drive.google.com/file/d/1WtBLZLxkkUUfmcfKt_Y4xRGc8saA0i1u/view?usp=drive_link",
         "featured": true,
-        "award": "",
-        "folder": true
+        "award": ""
     },
     {
         "id": "ocean",
@@ -1683,9 +1720,30 @@ function openProject(projectKey) {
     modalLink.hidden = !project.link;
 
     modalMedia.classList.toggle("folder-media", !!project.folder);
+    modalMedia.classList.remove("juan-sequence-media");
     modalMedia.replaceChildren();
 
-    if (project.media) {
+    if (Array.isArray(project.imageSequence) && project.imageSequence.length) {
+        modalMedia.classList.add("juan-sequence-media");
+        const sequence = document.createElement("div");
+        sequence.className = "juan-image-sequence";
+        project.imageSequence.forEach((item, index) => {
+            const link = document.createElement("a");
+            link.href = "https://drive.google.com/file/d/" + encodeURIComponent(item.id) + "/view";
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.setAttribute("aria-label", "Open " + item.label);
+            const image = document.createElement("img");
+            image.src = "https://drive.google.com/thumbnail?id=" + encodeURIComponent(item.id) + "&sz=w2000";
+            image.alt = item.label;
+            image.loading = index === 0 ? "eager" : "lazy";
+            image.decoding = "async";
+            image.referrerPolicy = "no-referrer";
+            link.appendChild(image);
+            sequence.appendChild(link);
+        });
+        modalMedia.appendChild(sequence);
+    } else if (project.media) {
         const iframe = document.createElement("iframe");
         iframe.src = project.media;
         iframe.title = project.title + " project media";
