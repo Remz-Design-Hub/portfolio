@@ -1583,9 +1583,13 @@ let projects = [
         "goal": "Reflect the principles of Just Governance and the shared identity of Barangay Zone VI, Cadiz City.",
         "process": "The seal brings together the community's culture, community life, and shared identity.",
         "result": "An official seal representing youth governance and the community's shared purpose.",
+        "imageSequence": [
+            {"label":"Official Seal","id":"1cjC0-g-C8IY1VEKvBnFPDwjniWOyzf7O"}
+        ],
         "gallery": [
             {
                 "title": "Logo Anatomy",
+                "layout": "vertical-sequence",
                 "images": [
                     {"label": "Logo Anatomy 1", "id": "1wTepidqS8kSRMo657XwJ3rPB61ywGiII"},
                     {"label": "Logo Anatomy 2", "id": "1QJQNps5oPH7wiEy98JOgb2XkSihUU4ps"}
@@ -1706,7 +1710,7 @@ function openProject(projectKey) {
             section.appendChild(heading);
 
             const images = document.createElement("div");
-            const isStoryboardSequence = group.title === "Storyboard";
+            const isStoryboardSequence = group.title === "Storyboard" || group.layout === "vertical-sequence";
             images.className = "gallery-images" + (isStoryboardSequence ? " vertical-sequence seamless-sequence" : "");
 
             (group.images || []).forEach(item => {
