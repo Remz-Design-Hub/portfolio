@@ -1732,7 +1732,7 @@ function openProject(projectKey) {
                 image.decoding = "async";
                 image.referrerPolicy = "no-referrer";
 
-                if (group.title !== "Storyboard") {
+                if (!isStoryboardSequence) {
                     const caption = document.createElement("span");
                     caption.className = "gallery-image-caption";
                     caption.textContent = item.label;
