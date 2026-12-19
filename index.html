@@ -1572,7 +1572,7 @@ let projects = [
             {"label":"Combined Life Below Water Poster and Comic Strip","id":"1QV6QRW-5uPwczywb4gD2lxZ8mgpDJgOg"}
         ],
         "gallery": [
-            {"title":"Drawing Process","images":[{"label":"Time-lapse / Drawing Process","id":"1W-1oAqXt-gGxrTzNm9YxHEZRjqRB76r9"}]},
+            {"title":"Drawing Process","images":[{"label":"Time-lapse / Drawing Process","type":"video","id":"1W-1oAqXt-gGxrTzNm9YxHEZRjqRB76r9"}]},
             {"title":"Grand Champion Certificate","images":[{"label":"Grand Champion Certificate","id":"1hVakuznVK-UnNRk-n0l3LLliXWikOWTO"}]}
         ],
         "link": "https://drive.google.com/file/d/1QV6QRW-5uPwczywb4gD2lxZ8mgpDJgOg/view?usp=drive_link",
@@ -1777,6 +1777,23 @@ function openProject(projectKey) {
             (group.images || []).forEach(item => {
                 // Use Drive's thumbnail endpoint so the artwork is visible inside the portfolio.
                 // The surrounding link still opens the original file for a larger view.
+                if (item.type === "video") {
+                    const videoFrame = document.createElement("iframe");
+                    videoFrame.className = "gallery-video-embed";
+                    videoFrame.src = "https://drive.google.com/file/d/" + encodeURIComponent(item.id) + "/preview?autoplay=1&mute=1";
+                    videoFrame.title = item.label;
+                    videoFrame.allow = "autoplay; fullscreen";
+                    videoFrame.allowFullscreen = true;
+                    videoFrame.loading = "eager";
+                    videoFrame.style.width = "100%";
+                    videoFrame.style.aspectRatio = "16 / 9";
+                    videoFrame.style.display = "block";
+                    videoFrame.style.border = "0";
+                    videoFrame.style.borderRadius = "12px";
+                    images.appendChild(videoFrame);
+                    return;
+                }
+
                 const fileUrl = "https://drive.google.com/thumbnail?id=" + encodeURIComponent(item.id) + "&sz=w1600";
                 const previewUrl = "https://drive.google.com/file/d/" + encodeURIComponent(item.id) + "/view";
                 const link = document.createElement("a");
