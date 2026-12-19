@@ -1796,12 +1796,10 @@ function openProject(projectKey) {
                     video.style.border = "0";
                     video.style.borderRadius = "0";
                     images.appendChild(video);
-                    const playAttempt = video.play();
-                    if (playAttempt && typeof playAttempt.catch === "function") {
-                        playAttempt.catch(() => {
-                            video.controls = true;
-                        });
-                    }
+                    video.controls = false;
+                    video.play().catch(() => {
+                        // Keep the clean, control-free presentation if autoplay is blocked.
+                    });
                     return;
                 }
 
