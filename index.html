@@ -1778,28 +1778,21 @@ function openProject(projectKey) {
                 // Use Drive's thumbnail endpoint so the artwork is visible inside the portfolio.
                 // The surrounding link still opens the original file for a larger view.
                 if (item.type === "video") {
-                    const video = document.createElement("video");
-                    video.className = "gallery-video-embed";
-                    video.src = "https://drive.google.com/uc?export=download&id=" + encodeURIComponent(item.id);
-                    video.title = item.label;
-                    video.autoplay = true;
-                    video.muted = true;
-                    video.loop = true;
-                    video.playsInline = true;
-                    video.preload = "auto";
-                    video.style.display = "block";
-                    video.style.width = "min(100%, 595px)";
-                    video.style.aspectRatio = "1 / 1.4142";
-                    video.style.height = "auto";
-                    video.style.objectFit = "contain";
-                    video.style.margin = "0 auto";
-                    video.style.border = "0";
-                    video.style.borderRadius = "0";
-                    images.appendChild(video);
-                    video.controls = false;
-                    video.play().catch(() => {
-                        // Keep the clean, control-free presentation if autoplay is blocked.
-                    });
+                    const videoFrame = document.createElement("iframe");
+                    videoFrame.className = "gallery-video-embed";
+                    videoFrame.src = "https://drive.google.com/file/d/" + encodeURIComponent(item.id) + "/preview?autoplay=1&mute=1";
+                    videoFrame.title = item.label;
+                    videoFrame.allow = "autoplay; fullscreen";
+                    videoFrame.allowFullscreen = true;
+                    videoFrame.loading = "eager";
+                    videoFrame.style.display = "block";
+                    videoFrame.style.width = "min(100%, 595px)";
+                    videoFrame.style.aspectRatio = "1 / 1.4142";
+                    videoFrame.style.height = "auto";
+                    videoFrame.style.margin = "0 auto";
+                    videoFrame.style.border = "0";
+                    videoFrame.style.borderRadius = "0";
+                    images.appendChild(videoFrame);
                     return;
                 }
 
