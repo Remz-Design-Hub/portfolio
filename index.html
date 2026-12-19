@@ -854,6 +854,9 @@ footer {
     margin: 8px 0 14px;
 }
 
+.modal-description-image{width:100%;margin:0 0 24px}
+.modal-description-image a{display:block;width:100%;margin:0;padding:0;border:0;border-radius:0;line-height:0}
+.modal-description-image img{display:block;width:100%;height:auto;margin:0;padding:0;border:0;border-radius:0;object-fit:contain}
 .modal-description {
     color: var(--muted);
     line-height: 1.8;
@@ -1395,9 +1398,10 @@ footer {
             <h2 class="modal-title" id="modalTitle"></h2>
 
             <p class="modal-description" id="modalDescription"></p>
+            <div class="modal-description-image" id="modalDescriptionImage" hidden></div>
 
             <section class="modal-gallery" id="modalGallery" hidden aria-label="Project development artwork">
-                <h3 class="modal-gallery-heading">Behind the Scenes</h3>
+                <h3 class="modal-gallery-heading" id="modalGalleryHeading">Behind the Scenes</h3>
                 <div id="modalGalleryGroups"></div>
             </section>
 
@@ -1531,12 +1535,15 @@ let projects = [
         "goal": "Create a recognizable logo for Only Juan.",
         "process": "Developed the logo concept and refined its visual presentation.",
         "result": "Produced the Only Juan logo design.",
-        "imageSequence": [
-            {"label":"Only Juan — Main Design","id":"1WtBLZLxkkUUfmcfKt_Y4xRGc8saA0i1u"},
-            {"label":"Only Juan — Design Detail 2","id":"1tdJwM5dnvjyWLTp0vu_jeF03w-o1Z3km"},
-            {"label":"Only Juan — Design Detail 3","id":"1_yRRFpfrZPWX_nzH2eH_Hhp7XZ7h48lr"}
+        "descriptionImage": {"label":"Only Juan — Main Design","id":"12qzWPlQjpBs3wmYaizbOKKtY7AQaLAF8"},
+        "gallery": [
+            {"title":"Color Variation","layout":"vertical-sequence","images":[
+                {"label":"Color Variation 1","id":"1WtBLZLxkkUUfmcfKt_Y4xRGc8saA0i1u"},
+                {"label":"Color Variation 2","id":"1tdJwM5dnvjyWLTp0vu_jeF03w-o1Z3km"},
+                {"label":"Color Variation 3","id":"1_yRRFpfrZPWX_nzH2eH_Hhp7XZ7h48lr"}
+            ]}
         ],
-        "link": "https://drive.google.com/file/d/1WtBLZLxkkUUfmcfKt_Y4xRGc8saA0i1u/view?usp=drive_link",
+        "link": "https://drive.google.com/file/d/12qzWPlQjpBs3wmYaizbOKKtY7AQaLAF8/view?usp=drive_link",
         "featured": true,
         "award": ""
     },
@@ -1694,10 +1701,31 @@ function openProject(projectKey) {
     document.getElementById("modalCategory").textContent = project.category;
     document.getElementById("modalTitle").textContent = project.title;
     document.getElementById("modalDescription").textContent = project.description;
+    const descriptionImage = document.getElementById("modalDescriptionImage");
+    descriptionImage.replaceChildren();
+    descriptionImage.hidden = !project.descriptionImage;
+    if (project.descriptionImage) {
+        const imageLink = document.createElement("a");
+        imageLink.href = "https://drive.google.com/file/d/" + encodeURIComponent(project.descriptionImage.id) + "/view";
+        imageLink.target = "_blank";
+        imageLink.rel = "noopener noreferrer";
+        imageLink.setAttribute("aria-label", "Open " + project.descriptionImage.label);
+        const image = document.createElement("img");
+        image.src = "https://drive.google.com/thumbnail?id=" + encodeURIComponent(project.descriptionImage.id) + "&sz=w2000";
+        image.alt = project.descriptionImage.label;
+        image.loading = "eager";
+        image.decoding = "async";
+        image.referrerPolicy = "no-referrer";
+        imageLink.appendChild(image);
+        descriptionImage.appendChild(imageLink);
+    }
 
     const gallery = document.getElementById("modalGallery");
     const galleryGroups = document.getElementById("modalGalleryGroups");
     galleryGroups.replaceChildren();
+    const galleryHeading = document.getElementById("modalGalleryHeading");
+    galleryHeading.hidden = project.id === "juan";
+
     gallery.hidden = !Array.isArray(project.gallery) || project.gallery.length === 0;
 
     if (!gallery.hidden) {
