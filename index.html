@@ -1785,9 +1785,10 @@ function openProject(projectKey) {
                     videoFrame.allow = "autoplay; fullscreen";
                     videoFrame.allowFullscreen = true;
                     videoFrame.loading = "eager";
-                    videoFrame.style.width = "100%";
-                    videoFrame.style.aspectRatio = "16 / 9";
+                    videoFrame.style.width = "min(100%, 420px)";
+                    videoFrame.style.aspectRatio = "9 / 16";
                     videoFrame.style.display = "block";
+                    videoFrame.style.margin = "0 auto";
                     videoFrame.style.border = "0";
                     videoFrame.style.borderRadius = "12px";
                     images.appendChild(videoFrame);
