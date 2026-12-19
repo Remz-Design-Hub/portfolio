@@ -1791,6 +1791,7 @@ function openProject(projectKey) {
     modalLink.hidden = !project.link;
 
     modalMedia.classList.toggle("folder-media", !!project.folder);
+    modalMedia.style.display = project.descriptionImage ? "none" : "";
     modalMedia.classList.remove("juan-sequence-media");
     modalMedia.replaceChildren();
 
